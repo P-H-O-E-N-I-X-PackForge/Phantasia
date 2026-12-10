@@ -17,6 +17,20 @@ sourceSets.main.resources {
     srcDir 'src/generated/resources'
 }
 
+// What needs Firebird's GregTech lives in its own source set, so the main one compiles against real GTM. It is packed
+// into the same jar, and only loaded when Firebird's classes are there.
+sourceSets {
+    firebird {
+        java.srcDirs = ['src/firebird/java']
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.output
+    }
+}
+configurations {
+    firebirdCompileOnly.extendsFrom compileOnly
+    firebirdAnnotationProcessor.extendsFrom annotationProcessor
+}
+
 repositories {
     mavenLocal()
     mavenCentral()
@@ -116,6 +130,8 @@ neoForge {
         client {
             client()
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
+            // -Pphantasia_probe=true shows a line under every multiblock preview on Firebird's GregTech
+            systemProperty 'phantasia.firebirdProbe', (findProperty('phantasia_probe') ?: 'false').toString()
         }
         server {
             server()
@@ -131,12 +147,22 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet(sourceSets.main)
+            sourceSet(sourceSets.firebird)
         }
     }
 }
 
 configurations {
     runtimeClasspath.extendsFrom localRuntime
+}
+
+// the firebird source set sees Firebird's GregTech, not the real one it also inherits from compileOnly
+configurations.matching { it.name == 'firebirdCompileClasspath' }.configureEach {
+    resolutionStrategy.force "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${firebird_gtm_version}"
+}
+
+tasks.named('jar').configure {
+    from sourceSets.firebird.output
 }
 
 apply from: "$rootDir/gradle/scripts/spotless.gradle"
@@ -155,7 +181,9 @@ dependencies {
     compileOnly("com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtm_version}") { transitive = false }
     compileOnly("brachy.modularui:modularui-mc${minecraft_version}:${mui_version}") { transitive = false }
     compileOnly "com.tterrag.registrate:Registrate:${registrate_version}"
-    localRuntime "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtm_version}"
+    // the same jar is compiled against real GTM; this picks which one the dev client runs on
+    firebirdCompileOnly("com.gregtechceu.gtceu:gtceu-${minecraft_version}:${firebird_gtm_version}") { transitive = false }
+    localRuntime "com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtm_flavor == 'firebird' ? firebird_gtm_version : gtm_version}"
     localRuntime "brachy.modularui:modularui-mc${minecraft_version}:${mui_version}"
     localRuntime "com.tterrag.registrate:Registrate:${registrate_version}"
 

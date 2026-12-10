@@ -34,6 +34,7 @@ public class Phantasia {
         if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
             modEventBus.addListener(PhoenixKeybinds::register);
             PhantasiaClient.init(modEventBus);
+            net.phoenixvine.phantasia.compat.gtceu.GtFlavor.initFirebirdSupport();
 
             net.phoenixvine.phantasia.common.multiblock.PhantasiaMultiblockRegistry.register(
                     new net.phoenixvine.phantasia.compat.vanilla.VanillaMultiblockProvider());

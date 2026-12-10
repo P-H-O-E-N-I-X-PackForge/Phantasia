@@ -314,6 +314,8 @@
   "screen.phantasia.block_filter.feat_hatch": "🔗 Component: Hatch / Bus",
   "screen.phantasia.block_filter.feat_energy": "⚡ System: Energy I/O",
   "screen.phantasia.block_filter.header_blockstate": "BLOCKSTATE PROPERTIES",
+  "phantasia.preview.footprint": "Footprint: %1$s × %2$s, %3$s high",
+  "phantasia.preview.open_scene": "Open in Phantasia",
   "screen.phantasia.footprint.title": "Footprint",
   "screen.phantasia.footprint.label_layer": "Layer (Y):",
   "screen.phantasia.footprint.label_jump_to": "Jump to:",
