@@ -33,6 +33,8 @@ import javax.annotation.Nullable;
 @OnlyIn(Dist.CLIENT)
 public class PhantasiaTrackedDummyWorld extends PhantasiaDummyWorld {
 
+    private static final org.slf4j.Logger LOGGER = com.mojang.logging.LogUtils.getLogger();
+
     private Predicate<BlockPos> renderFilter;
     public final Map<BlockPos, PhantasiaBlockInfo> renderedBlocks = new HashMap<>();
     public final Map<BlockPos, BlockEntity> blockEntities = new HashMap<>();
@@ -163,7 +165,7 @@ public class PhantasiaTrackedDummyWorld extends PhantasiaDummyWorld {
             try {
                 hook.run();
             } catch (Exception e) {
-                net.phoenixvine.phantasia.Phantasia.LOGGER.warn("[Phantasia] preRenderHook error: {}", e.getMessage());
+                LOGGER.warn("[Phantasia] preRenderHook error: {}", e.getMessage());
             }
         }
     }
@@ -179,7 +181,7 @@ public class PhantasiaTrackedDummyWorld extends PhantasiaDummyWorld {
                             be.getType());
                     if (ticker != null) ticker.tick(this, entry.getKey(), state, be);
                 } catch (Exception e) {
-                    net.phoenixvine.phantasia.Phantasia.LOGGER.error(
+                    LOGGER.error(
                             "Error ticking dummy world BE at {} type {}", entry.getKey(), be.getType(), e);
                 }
             }
@@ -188,7 +190,7 @@ public class PhantasiaTrackedDummyWorld extends PhantasiaDummyWorld {
             try {
                 hook.run();
             } catch (Exception e) {
-                net.phoenixvine.phantasia.Phantasia.LOGGER.warn("[Phantasia] postTickHook error: {}", e.getMessage());
+                LOGGER.warn("[Phantasia] postTickHook error: {}", e.getMessage());
             }
         }
     }

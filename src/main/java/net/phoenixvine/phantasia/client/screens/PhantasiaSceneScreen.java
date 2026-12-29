@@ -662,7 +662,7 @@ public class PhantasiaSceneScreen extends Screen {
         }
 
         if (renderer == null) {
-            renderer = new PhantasiaWorldRenderer(SHARED_LEVEL);
+            renderer = net.phoenixvine.phantasia.client.PhantasiaRenderers.interactive(SHARED_LEVEL);
         }
         if (pattern != null) {
             boolean showBP2 = PhantasiaConfigs.INSTANCE == null || PhantasiaConfigs.INSTANCE.phantasiaUI.showBaseplate;

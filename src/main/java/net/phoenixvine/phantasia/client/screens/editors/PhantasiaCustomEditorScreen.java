@@ -109,7 +109,7 @@ public class PhantasiaCustomEditorScreen extends Screen {
             renderer.close();
             renderer = null;
         }
-        renderer = new PhantasiaWorldRenderer(dummyWorld);
+        renderer = net.phoenixvine.phantasia.client.PhantasiaRenderers.interactive(dummyWorld);
         camera = new PhantasiaCamera(20f, 5f, 40f, 0f, 0f, 0f);
         rebuildPreview();
     }

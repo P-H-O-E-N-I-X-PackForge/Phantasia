@@ -315,7 +315,7 @@ public final class PhantasiaMachinePreview {
             RenderSystem.recordRenderCall(pat.postWriteTask::run);
         }
 
-        renderer = new PhantasiaWorldRenderer(world);
+        renderer = net.phoenixvine.phantasia.client.PhantasiaRenderers.preview(world);
 
         float maxDim = 0;
         for (BlockPos lp : pat.localToWorld.keySet()) {

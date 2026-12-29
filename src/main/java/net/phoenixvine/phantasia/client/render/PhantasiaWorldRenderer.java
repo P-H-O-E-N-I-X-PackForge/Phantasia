@@ -20,7 +20,6 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.common.data.variant.PhantasiaVariantState;
 import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -51,12 +50,10 @@ public final class PhantasiaWorldRenderer {
 
     private static final int STREAMING_CHUNK_SIZE = 4_000;
 
-    private static final int ANIMATE_TICK_BUDGET = 2048;
 
     private static final int SPIKE_HISTORY_SIZE = 64;
     private static final long PROFILE_WINDOW_NS = 5_000_000_000L;
 
-    private static final boolean ENABLE_PROFILER = true;
 
     private static final boolean DEBUG_RENDER = false;
 
@@ -271,8 +268,20 @@ public final class PhantasiaWorldRenderer {
     private final int[] snapVP = new int[4];
     private int debugFrameCounter = 0;
 
+    private final SceneSettings settings;
+    private final BlockStateResolver resolver;
+    private final boolean profiling;
+
     public PhantasiaWorldRenderer(PhantasiaTrackedDummyWorld world) {
+        this(world, SceneSettings.DEFAULT, BlockStateResolver.IDENTITY);
+    }
+
+    public PhantasiaWorldRenderer(PhantasiaTrackedDummyWorld world, SceneSettings settings,
+                                  BlockStateResolver resolver) {
         this.world = world;
+        this.settings = settings;
+        this.resolver = resolver;
+        this.profiling = settings.profiling();
         this.cameraEntity = new PhantasiaCameraEntity(world);
         this.camera = new Camera();
 
@@ -455,20 +464,11 @@ public final class PhantasiaWorldRenderer {
         return this.lastHitResult;
     }
 
-    public static int effectiveStreamingThreshold() {
-        if (net.phoenixvine.phantasia.configs.PhantasiaConfigs.INSTANCE == null) return STREAMING_THRESHOLD;
-        return switch (net.phoenixvine.phantasia.configs.PhantasiaConfigs.INSTANCE.phantasiaUI.streamingMode) {
-            case PERFORMANCE -> 500;
-            case QUALITY -> 20_000;
-            default -> STREAMING_THRESHOLD;
-        };
-    }
-
     public void render(CameraView view, int guiX, int guiY, int guiW, int guiH) {
         if (guiW <= 0 || guiH <= 0) return;
 
-        long renderStart = ENABLE_PROFILER ? System.nanoTime() : 0;
-        if (ENABLE_PROFILER && profileWindowStart == -1) profileWindowStart = renderStart;
+        long renderStart = profiling ? System.nanoTime() : 0;
+        if (profiling && profileWindowStart == -1) profileWindowStart = renderStart;
 
         long tPre = System.nanoTime();
         tickAlpha();
@@ -591,14 +591,12 @@ public final class PhantasiaWorldRenderer {
 
             if (tickedThisFrame) {
                 long _tickStart = System.nanoTime();
-                PhantasiaParticleEngine.tick();
+                PhantasiaParticleEngine.tickOnce(currentTick);
                 world.tickWorld();
                 if (!animateTickList.isEmpty()) {
                     RandomSource ar = RandomSource.createNewThreadLocalInstance();
                     int size = animateTickList.size();
-                    int budget = net.phoenixvine.phantasia.configs.PhantasiaConfigs.INSTANCE != null ?
-                            net.phoenixvine.phantasia.configs.PhantasiaConfigs.INSTANCE.phantasiaUI.animateTickBudget :
-                            ANIMATE_TICK_BUDGET;
+                    int budget = settings.animateTickBudget();
                     int limit = Math.min(budget, size);
                     for (int _i = 0; _i < limit; _i++) {
                         if (animateTickIdx >= size) animateTickIdx = 0;
@@ -618,7 +616,8 @@ public final class PhantasiaWorldRenderer {
             final long SAMPLE_INTERVAL_MS = 33;
             long currentSystemTime = System.currentTimeMillis();
 
-            if (currentSystemTime - lastTraceTime > SAMPLE_INTERVAL_MS || cachedPickResult == null) {
+            if (settings.picking() &&
+                    (currentSystemTime - lastTraceTime > SAMPLE_INTERVAL_MS || cachedPickResult == null)) {
                 frameRayDepth = 0;
                 cachedPickResult = doDepthSampleRead(view, glX, glY, glW, glH, scale, windowH);
                 lastHitResult = cachedPickResult;
@@ -643,7 +642,7 @@ public final class PhantasiaWorldRenderer {
             }
         }
 
-        if (ENABLE_PROFILER) {
+        if (profiling) {
             long frameDurationNs = System.nanoTime() - renderStart;
             totalRenderTimeNs += frameDurationNs;
             maxRenderTimeNs = Math.max(maxRenderTimeNs, frameDurationNs);
@@ -1205,7 +1204,7 @@ public final class PhantasiaWorldRenderer {
             return;
         }
 
-        if (snapshot.size() > effectiveStreamingThreshold()) {
+        if (snapshot.size() > settings.streamingThreshold()) {
             scheduleStreamingBake(snapshot);
             return;
         }
@@ -1219,8 +1218,7 @@ public final class PhantasiaWorldRenderer {
                 RandomSource random = RandomSource.createNewThreadLocalInstance();
                 ModelBlockRenderer.enableCaching();
 
-                PhantasiaVariantState vs = PhantasiaVariantState.get();
-                Map<BlockPos, PhantasiaBlockInfo> variantSaved = applyVariants(vs, snapshot);
+                Map<BlockPos, PhantasiaBlockInfo> variantSaved = applyVariants(snapshot);
                 Map<BlockPos, PhantasiaBlockInfo> hiddenSaved = maskHiddenBlocks(snapshot);
 
                 Map<RenderType, List<BlockPos>> solidBuckets = new HashMap<>(LAYER_COUNT);
@@ -1311,8 +1309,7 @@ public final class PhantasiaWorldRenderer {
                 BlockRenderDispatcher brd = mc.getBlockRenderer();
                 RandomSource random = RandomSource.createNewThreadLocalInstance();
 
-                PhantasiaVariantState vs = PhantasiaVariantState.get();
-                Map<BlockPos, PhantasiaBlockInfo> variantSaved = applyVariants(vs, snapshot);
+                Map<BlockPos, PhantasiaBlockInfo> variantSaved = applyVariants(snapshot);
                 Map<BlockPos, PhantasiaBlockInfo> hiddenSaved = maskHiddenBlocks(snapshot);
 
                 Set<BlockPos> animatedBack = new HashSet<>();
@@ -1391,8 +1388,7 @@ public final class PhantasiaWorldRenderer {
                 }
 
                 ModelBlockRenderer.enableCaching();
-                PhantasiaVariantState vs2 = PhantasiaVariantState.get();
-                Map<BlockPos, PhantasiaBlockInfo> vs2saved = applyVariants(vs2, snapshot);
+                Map<BlockPos, PhantasiaBlockInfo> vs2saved = applyVariants(snapshot);
                 Map<BlockPos, PhantasiaBlockInfo> hidSaved2 = maskHiddenBlocks(snapshot);
 
                 Map<RenderType, List<BlockPos>> solidB = new HashMap<>(LAYER_COUNT);
@@ -1470,8 +1466,7 @@ public final class PhantasiaWorldRenderer {
                 RandomSource random = RandomSource.createNewThreadLocalInstance();
                 ModelBlockRenderer.enableCaching();
 
-                PhantasiaVariantState vs = PhantasiaVariantState.get();
-                Map<BlockPos, PhantasiaBlockInfo> variantSaved = applyVariants(vs, valid);
+                Map<BlockPos, PhantasiaBlockInfo> variantSaved = applyVariants(valid);
                 Map<BlockPos, PhantasiaBlockInfo> hiddenSaved = maskHiddenBlocks(fullVisibleSnapshot);
 
                 Map<RenderType, List<BlockPos>> solidBuckets = new HashMap<>(LAYER_COUNT);
@@ -1660,7 +1655,7 @@ public final class PhantasiaWorldRenderer {
         }
     }
 
-    private Map<BlockPos, PhantasiaBlockInfo> applyVariants(PhantasiaVariantState vs, Set<BlockPos> positions) {
+    private Map<BlockPos, PhantasiaBlockInfo> applyVariants(Set<BlockPos> positions) {
         Map<BlockPos, PhantasiaBlockInfo> saved = new HashMap<>();
         for (BlockPos vp : positions) {
             if (world.getBlockEntity(vp) != null) continue;
@@ -1668,7 +1663,7 @@ public final class PhantasiaWorldRenderer {
             if (baseInfo == null) continue;
             BlockState base = baseInfo.getBlockState();
             if (base == null || base.isAir()) continue;
-            BlockState resolved = vs.resolveState(vp, base);
+            BlockState resolved = resolver.resolve(vp, base);
             if (resolved != base) {
                 saved.put(vp, baseInfo);
                 world.renderedBlocks.put(vp, PhantasiaBlockInfo.fromBlockState(resolved));

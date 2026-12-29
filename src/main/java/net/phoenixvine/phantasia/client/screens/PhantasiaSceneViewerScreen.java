@@ -87,7 +87,7 @@ public class PhantasiaSceneViewerScreen extends PhantasiaScreen {
             level.clearSceneEntities();
             pattern = PhantasiaScenePattern.build(data, level);
 
-            renderer = new PhantasiaWorldRenderer(level);
+            renderer = net.phoenixvine.phantasia.client.PhantasiaRenderers.interactive(level);
             if (pattern != null) {
                 renderer.setBaseplatePositions(pattern.allBaseplatePositions);
 

@@ -65,7 +65,7 @@ public class PhantasiaItemMicrosceneScreen extends PhantasiaScreen {
         if (microsceneData != null) {
             sceneWorld = new PhantasiaTrackedDummyWorld();
             scenePattern = PhantasiaScenePattern.build(microsceneData, sceneWorld);
-            sceneRenderer = new PhantasiaWorldRenderer(sceneWorld);
+            sceneRenderer = net.phoenixvine.phantasia.client.PhantasiaRenderers.preview(sceneWorld);
             if (scenePattern != null)
                 sceneRenderer.setBaseplatePositions(scenePattern.allBaseplatePositions);
             initSceneCamera();

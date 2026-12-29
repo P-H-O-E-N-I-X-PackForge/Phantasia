@@ -160,6 +160,15 @@ public class PhantasiaParticleEngine {
         LOGGER.error("[Phantasia] providers field not found — particles will not work");
     }
 
+    private static long lastTickedGameTime = -1;
+
+    /** The particle queues are shared, so several renderers on screen must not each advance them. */
+    public static void tickOnce(long gameTime) {
+        if (gameTime == lastTickedGameTime) return;
+        lastTickedGameTime = gameTime;
+        tick();
+    }
+
     public static void tick() {
         for (Queue<Particle> queue : ownedQueue.values()) {
             Iterator<Particle> it = queue.iterator();

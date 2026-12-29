@@ -203,7 +203,7 @@ public final class PhantasiaScenePreview {
             return;
         }
 
-        renderer = new PhantasiaWorldRenderer(world);
+        renderer = net.phoenixvine.phantasia.client.PhantasiaRenderers.preview(world);
         renderer.setPatternBlocks(blockMap.keySet());
         renderer.setBaseplatePositions(Set.of());
         renderer.setVisible(blockMap.keySet());
