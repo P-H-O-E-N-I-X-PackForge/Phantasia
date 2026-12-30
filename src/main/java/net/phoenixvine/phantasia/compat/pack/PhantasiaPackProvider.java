@@ -16,7 +16,7 @@ import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinitio
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
 import net.phoenixvine.phantasia.compat.custom.PhantasiaCustomLayout;
 import net.phoenixvine.phantasia.compat.custom.PhantasiaCustomMultiblockDefinition;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -122,7 +122,7 @@ public class PhantasiaPackProvider implements IPhantasiaMultiblockProvider, Reso
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         return Optional.empty();
     }
 

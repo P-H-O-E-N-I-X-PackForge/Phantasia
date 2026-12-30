@@ -8,10 +8,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.CameraView;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaScenePattern;
 import net.phoenixvine.phantasia.common.data.scene.PhantasiaSceneData;
 
@@ -35,13 +35,13 @@ public class PhantasiaItemMicrosceneScreen extends PhantasiaScreen {
     private final PhantasiaSceneData microsceneData;
 
     @Nullable
-    private PhantasiaTrackedDummyWorld sceneWorld;
+    private SceneTrackedDummyWorld sceneWorld;
     @Nullable
     private PhantasiaScenePattern scenePattern;
     @Nullable
-    private PhantasiaWorldRenderer sceneRenderer;
+    private SceneWorldRenderer sceneRenderer;
     @Nullable
-    private PhantasiaCamera sceneCamera;
+    private SceneCamera sceneCamera;
 
     private int tick = 0;
     private float autoYaw = 25f;
@@ -63,7 +63,7 @@ public class PhantasiaItemMicrosceneScreen extends PhantasiaScreen {
     protected void init() {
         super.init();
         if (microsceneData != null) {
-            sceneWorld = new PhantasiaTrackedDummyWorld();
+            sceneWorld = new SceneTrackedDummyWorld();
             scenePattern = PhantasiaScenePattern.build(microsceneData, sceneWorld);
             sceneRenderer = net.phoenixvine.phantasia.client.PhantasiaRenderers.preview(sceneWorld);
             if (scenePattern != null)
@@ -75,7 +75,7 @@ public class PhantasiaItemMicrosceneScreen extends PhantasiaScreen {
 
     private void initSceneCamera() {
         if (scenePattern == null || scenePattern.placements.isEmpty()) {
-            sceneCamera = new PhantasiaCamera(autoYaw, -25f, 6f, 0f, 2f, 0f);
+            sceneCamera = new SceneCamera(autoYaw, -25f, 6f, 0f, 2f, 0f);
             return;
         }
         float sumX = 0, sumZ = 0;
@@ -92,7 +92,7 @@ public class PhantasiaItemMicrosceneScreen extends PhantasiaScreen {
             span = Math.max(span, Math.abs(pe.offset.getZ() - midZ));
         }
         float zoom = Math.max(4f, span * 2.2f + 3f);
-        sceneCamera = new PhantasiaCamera(autoYaw, -25f, zoom, midX, midY, midZ);
+        sceneCamera = new SceneCamera(autoYaw, -25f, zoom, midX, midY, midZ);
     }
 
     private void rebuildSceneVisibility() {

@@ -8,9 +8,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.scene.PhantasiaSceneData;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.*;
 
@@ -63,13 +63,13 @@ public class PhantasiaScenePattern {
     }
 
     public final List<PlacementEntry> placements;
-    public final Map<BlockPos, PhantasiaBlockInfo> mergedBlockMap;
+    public final Map<BlockPos, SceneBlockInfo> mergedBlockMap;
     public final Set<BlockPos> allBaseplatePositions;
     public final int minY;
     public final int maxY;
 
     private PhantasiaScenePattern(List<PlacementEntry> placements,
-                                  Map<BlockPos, PhantasiaBlockInfo> mergedBlockMap,
+                                  Map<BlockPos, SceneBlockInfo> mergedBlockMap,
                                   Set<BlockPos> allBaseplatePositions,
                                   int minY, int maxY) {
         this.placements = Collections.unmodifiableList(placements);
@@ -80,9 +80,9 @@ public class PhantasiaScenePattern {
     }
 
     public static PhantasiaScenePattern build(PhantasiaSceneData sceneData,
-                                              PhantasiaTrackedDummyWorld world) {
+                                              SceneTrackedDummyWorld world) {
         List<PlacementEntry> placements = new ArrayList<>();
-        Map<BlockPos, PhantasiaBlockInfo> mergedMap = new HashMap<>();
+        Map<BlockPos, SceneBlockInfo> mergedMap = new HashMap<>();
         Set<BlockPos> allBaseplates = new HashSet<>();
         int globalMinY = Integer.MAX_VALUE;
         int globalMaxY = Integer.MIN_VALUE;
@@ -110,8 +110,8 @@ public class PhantasiaScenePattern {
 
     private static PlacementEntry buildPlacement(int index,
                                                  PhantasiaSceneData.PlacementData pd,
-                                                 PhantasiaTrackedDummyWorld sharedWorld,
-                                                 Map<BlockPos, PhantasiaBlockInfo> mergedMap,
+                                                 SceneTrackedDummyWorld sharedWorld,
+                                                 Map<BlockPos, SceneBlockInfo> mergedMap,
                                                  Set<BlockPos> allBaseplates) {
         MultiblockMachineDefinition def = resolveMultiblockDefinition(pd.machine);
         if (def != null) {
@@ -124,12 +124,12 @@ public class PhantasiaScenePattern {
     private static PlacementEntry buildMultiblockPlacement(int index,
                                                            PhantasiaSceneData.PlacementData pd,
                                                            MultiblockMachineDefinition def,
-                                                           PhantasiaTrackedDummyWorld sharedWorld,
-                                                           Map<BlockPos, PhantasiaBlockInfo> mergedMap,
+                                                           SceneTrackedDummyWorld sharedWorld,
+                                                           Map<BlockPos, SceneBlockInfo> mergedMap,
                                                            Set<BlockPos> allBaseplates) {
         if (def == null) return null;
 
-        PhantasiaBlockInfo[][][] raw = net.phoenixvine.phantasia.compat.gtceu.GTCEuMultiblockDefinition
+        SceneBlockInfo[][][] raw = net.phoenixvine.phantasia.compat.gtceu.GTCEuMultiblockDefinition
                 .previewBlocks(def);
         if (raw == null || raw.length == 0) return null;
 
@@ -141,14 +141,14 @@ public class PhantasiaScenePattern {
         int padX = Math.max(2, sxLen / 2 + 1);
         int padZ = Math.max(2, szLen / 2 + 1);
 
-        Map<BlockPos, PhantasiaBlockInfo> placementMap = new HashMap<>();
+        Map<BlockPos, SceneBlockInfo> placementMap = new HashMap<>();
         Map<BlockPos, BlockPos> localToWorld = new HashMap<>();
         Map<BlockPos, BlockEntity> cachedBEs = new HashMap<>();
         Set<BlockPos> baseplatePos = new HashSet<>();
         Set<BlockPos> bePos = new HashSet<>();
 
         var _baseplateState0 = net.phoenixvine.phantasia.utils.PhantasiaBaseplateConfig.currentBaseplateBlockState();
-        PhantasiaBlockInfo floor = _baseplateState0 != null ? PhantasiaBlockInfo.fromBlockState(_baseplateState0) :
+        SceneBlockInfo floor = _baseplateState0 != null ? SceneBlockInfo.fromBlockState(_baseplateState0) :
                 null;
         if (floor != null) for (int bx = -padX; bx < sxLen + padX; bx++)
             for (int bz = -padZ; bz < szLen + padZ; bz++) {
@@ -157,13 +157,13 @@ public class PhantasiaScenePattern {
                 baseplatePos.add(wp);
             }
 
-        PhantasiaTrackedDummyWorld tempWorld = new PhantasiaTrackedDummyWorld();
+        SceneTrackedDummyWorld tempWorld = new SceneTrackedDummyWorld();
         tempWorld.addBlocks(placementMap);
 
         for (int x = 0; x < raw.length; x++)
             for (int y = 0; y < raw[x].length; y++)
                 for (int z = 0; z < raw[x][y].length; z++) {
-                    PhantasiaBlockInfo info = raw[x][y][z];
+                    SceneBlockInfo info = raw[x][y][z];
                     if (info == null) continue;
                     BlockPos lp = new BlockPos(x, y, z);
                     BlockPos wp = origin.offset(x, y, z);
@@ -212,12 +212,12 @@ public class PhantasiaScenePattern {
 
     private static PlacementEntry buildSingleblockPlacement(int index,
                                                             PhantasiaSceneData.PlacementData pd,
-                                                            PhantasiaTrackedDummyWorld sharedWorld,
-                                                            Map<BlockPos, PhantasiaBlockInfo> mergedMap,
+                                                            SceneTrackedDummyWorld sharedWorld,
+                                                            Map<BlockPos, SceneBlockInfo> mergedMap,
                                                             Set<BlockPos> allBaseplates) {
         BlockPos origin = new BlockPos(pd.x, pd.y, pd.z);
 
-        PhantasiaBlockInfo blockInfo = resolveBlockInfo(pd.machine);
+        SceneBlockInfo blockInfo = resolveBlockInfo(pd.machine);
         if (blockInfo == null) {
             net.phoenixvine.phantasia.Phantasia.LOGGER.warn(
                     "[Phantasia/Scene] Could not resolve block for singleblock placement {} ({}) — skipping.", index,
@@ -225,11 +225,11 @@ public class PhantasiaScenePattern {
             return null;
         }
 
-        Map<BlockPos, PhantasiaBlockInfo> placementMap = new HashMap<>();
+        Map<BlockPos, SceneBlockInfo> placementMap = new HashMap<>();
         Set<BlockPos> baseplatePos = new HashSet<>();
 
         var _baseplateState1 = net.phoenixvine.phantasia.utils.PhantasiaBaseplateConfig.currentBaseplateBlockState();
-        PhantasiaBlockInfo floor = _baseplateState1 != null ? PhantasiaBlockInfo.fromBlockState(_baseplateState1) :
+        SceneBlockInfo floor = _baseplateState1 != null ? SceneBlockInfo.fromBlockState(_baseplateState1) :
                 null;
         if (floor != null) for (int bx = -2; bx <= 2; bx++)
             for (int bz = -2; bz <= 2; bz++) {
@@ -257,7 +257,7 @@ public class PhantasiaScenePattern {
                 worldPositions, baseplatePos, origin.getY(), origin.getY());
     }
 
-    private static PhantasiaBlockInfo resolveBlockInfo(String id) {
+    private static SceneBlockInfo resolveBlockInfo(String id) {
         try {
             net.minecraft.resources.ResourceLocation rl = id.contains(":") ?
                     net.minecraft.resources.ResourceLocation.parse(id) :
@@ -267,12 +267,12 @@ public class PhantasiaScenePattern {
             if (machineDef != null) {
                 var block = machineDef.getBlock();
                 if (block != null)
-                    return PhantasiaBlockInfo.fromBlockState(block.defaultBlockState());
+                    return SceneBlockInfo.fromBlockState(block.defaultBlockState());
             }
 
             var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(rl);
             if (block != null && block != net.minecraft.world.level.block.Blocks.AIR)
-                return PhantasiaBlockInfo.fromBlockState(block.defaultBlockState());
+                return SceneBlockInfo.fromBlockState(block.defaultBlockState());
 
         } catch (Exception ignored) {}
         return null;

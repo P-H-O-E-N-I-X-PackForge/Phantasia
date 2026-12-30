@@ -2,9 +2,9 @@ package net.phoenixvine.phantasia.client.screens.editors;
 
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 
 import java.util.List;
 
@@ -16,11 +16,11 @@ public interface PhantasiaHidePosContext {
 
     Screen returnScreen();
 
-    PhantasiaWorldRenderer getRenderer();
+    SceneWorldRenderer getRenderer();
 
-    PhantasiaCamera getParentCamera();
+    SceneCamera getParentCamera();
 
-    PhantasiaTrackedDummyWorld getEditorLevel();
+    SceneTrackedDummyWorld getEditorLevel();
 
     @Nullable
     BlockPos localToWorld(int[] localXYZ);

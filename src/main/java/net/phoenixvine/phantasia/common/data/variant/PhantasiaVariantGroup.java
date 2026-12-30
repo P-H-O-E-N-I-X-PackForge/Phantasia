@@ -11,7 +11,7 @@ import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
 import net.phoenixvine.phantasia.common.multiblock.PhantasiaMultiblockRegistry;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import lombok.Getter;
 
@@ -209,7 +209,7 @@ public final class PhantasiaVariantGroup {
         for (Map.Entry<BlockPos, BlockPos> e : pattern.localToWorld.entrySet()) {
             BlockPos local = e.getKey();
             BlockPos world = e.getValue();
-            PhantasiaBlockInfo info = pattern.blockMap.get(world);
+            SceneBlockInfo info = pattern.blockMap.get(world);
             if (info == null) continue;
             BlockState state = info.getBlockState();
             if (state == null || state.isAir()) continue;
@@ -219,14 +219,14 @@ public final class PhantasiaVariantGroup {
         }
 
         for (IPhantasiaMultiblockShape shape : allShapes) {
-            PhantasiaBlockInfo[][][] raw = shape.getBlocks();
+            SceneBlockInfo[][][] raw = shape.getBlocks();
             if (raw == null) continue;
             for (int x = 0; x < raw.length; x++) {
                 if (raw[x] == null) continue;
                 for (int y = 0; y < raw[x].length; y++) {
                     if (raw[x][y] == null) continue;
                     for (int z = 0; z < raw[x][y].length; z++) {
-                        PhantasiaBlockInfo info = raw[x][y][z];
+                        SceneBlockInfo info = raw[x][y][z];
                         if (info == null) continue;
                         BlockState state = info.getBlockState();
                         if (state == null || state.isAir()) continue;
@@ -294,7 +294,7 @@ public final class PhantasiaVariantGroup {
             for (BlockPos local : localPositions) {
                 BlockPos world = pattern.localToWorld.get(local);
                 if (world == null) continue;
-                PhantasiaBlockInfo info = pattern.blockMap.get(world);
+                SceneBlockInfo info = pattern.blockMap.get(world);
                 Block loadedBlock = (info != null && !info.getBlockState().isAir()) ? info.getBlockState().getBlock() :
                         null;
                 int baseIdx = 1;

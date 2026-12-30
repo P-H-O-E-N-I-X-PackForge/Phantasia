@@ -5,12 +5,12 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
 import net.phoenixvine.phantasia.common.multisetup.PhantasiaMultiSetupRegistry;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import com.hollingsworth.arsnouveau.api.registry.RitualRegistry;
 import com.hollingsworth.arsnouveau.client.particle.ParticleColor;
@@ -58,7 +58,7 @@ public class ArsNouveauMultiblockProvider implements IPhantasiaMultiblockProvide
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         return Optional.empty();
     }
 
@@ -418,7 +418,7 @@ public class ArsNouveauMultiblockProvider implements IPhantasiaMultiblockProvide
         };
     }
 
-    private static void activateBrazier(net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld level,
+    private static void activateBrazier(net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld level,
                                         Map<BlockPos, BlockPos> localToWorld) {
         for (BlockPos worldPos : localToWorld.values()) {
             BlockEntity be = level.getBlockEntity(worldPos);
@@ -431,7 +431,7 @@ public class ArsNouveauMultiblockProvider implements IPhantasiaMultiblockProvide
         }
     }
 
-    private static void activateBrazierWithScript(PhantasiaTrackedDummyWorld level,
+    private static void activateBrazierWithScript(SceneTrackedDummyWorld level,
                                                   Map<BlockPos, BlockPos> localToWorld,
                                                   @javax.annotation.Nullable PhantasiaScriptData script) {
         activateBrazier(level, localToWorld);
@@ -440,7 +440,7 @@ public class ArsNouveauMultiblockProvider implements IPhantasiaMultiblockProvide
         }
     }
 
-    private static void placeRitualTablet(PhantasiaTrackedDummyWorld level,
+    private static void placeRitualTablet(SceneTrackedDummyWorld level,
                                           Map<BlockPos, BlockPos> localToWorld,
                                           String recipeId) {
         ResourceLocation ritualId = ResourceLocation.parse(recipeId);
@@ -470,7 +470,7 @@ public class ArsNouveauMultiblockProvider implements IPhantasiaMultiblockProvide
         };
     }
 
-    private static void spawnEntity(net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld level,
+    private static void spawnEntity(net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld level,
                                     Map<BlockPos, BlockPos> localToWorld,
                                     net.minecraft.world.entity.Entity entity) {
         if (entity == null) return;
@@ -489,7 +489,7 @@ public class ArsNouveauMultiblockProvider implements IPhantasiaMultiblockProvide
     }
 
     private static void setJarSource(SourceJarTile jar,
-                                     net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld level,
+                                     net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld level,
                                      int amount) {
         if (jar.getLevel() == null) jar.setLevel(level);
         jar.setSource(amount);

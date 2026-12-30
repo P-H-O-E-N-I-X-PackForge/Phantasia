@@ -1,18 +1,18 @@
 package net.phoenixvine.phantasia.compat.vanilla;
 
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 public final class VanillaMultiblockShape implements IPhantasiaMultiblockShape {
 
-    private final PhantasiaBlockInfo[][][] blocks;
+    private final SceneBlockInfo[][][] blocks;
 
-    VanillaMultiblockShape(PhantasiaBlockInfo[][][] blocks) {
+    VanillaMultiblockShape(SceneBlockInfo[][][] blocks) {
         this.blocks = blocks;
     }
 
     @Override
-    public PhantasiaBlockInfo[][][] getBlocks() {
+    public SceneBlockInfo[][][] getBlocks() {
         return blocks;
     }
 }

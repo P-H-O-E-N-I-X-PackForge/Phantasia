@@ -6,7 +6,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.phoenixvine.phantasia.client.camera.LerpType;
+import net.phoenixvine.wiki.client.scene.camera.LerpType;
 import net.phoenixvine.phantasia.utils.PhantasiaThemeUtils;
 
 import java.util.ArrayList;

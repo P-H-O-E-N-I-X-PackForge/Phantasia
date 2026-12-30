@@ -8,11 +8,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.List;
 import java.util.Map;
@@ -85,6 +85,6 @@ public class PhantasiaCustomMultiblockDefinition implements IPhantasiaMultiblock
     }
 
     @Override
-    public void applyWorkingState(PhantasiaTrackedDummyWorld level, Set<BlockPos> positions,
-                                  Map<BlockPos, PhantasiaBlockInfo> blockMap, boolean working) {}
+    public void applyWorkingState(SceneTrackedDummyWorld level, Set<BlockPos> positions,
+                                  Map<BlockPos, SceneBlockInfo> blockMap, boolean working) {}
 }

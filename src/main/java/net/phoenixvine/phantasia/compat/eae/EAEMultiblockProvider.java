@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -49,12 +49,12 @@ public class EAEMultiblockProvider implements IPhantasiaMultiblockProvider {
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         ResourceLocation rl = id.contains(":") ? ResourceLocation.parse(id) :
                 ResourceLocation.fromNamespaceAndPath("expatternprovider", id);
         net.minecraft.world.level.block.Block b = BuiltInRegistries.BLOCK.get(rl);
         if (b == null || b == net.minecraft.world.level.block.Blocks.AIR) return Optional.empty();
-        return Optional.of(PhantasiaBlockInfo.fromBlockState(b.defaultBlockState()));
+        return Optional.of(SceneBlockInfo.fromBlockState(b.defaultBlockState()));
     }
 
     @Override
@@ -84,16 +84,16 @@ public class EAEMultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static EAESceneDefinition makeAssemblerMatrix() {
         EAESceneShape shape = new EAESceneShape(() -> {
-            PhantasiaBlockInfo frame = eae("assembler_matrix_frame");
-            PhantasiaBlockInfo wall = eae("assembler_matrix_wall");
-            PhantasiaBlockInfo pattern = eae("assembler_matrix_pattern");
-            PhantasiaBlockInfo crafter = eae("assembler_matrix_crafter");
-            if (wall == PhantasiaBlockInfo.EMPTY) wall = frame;
+            SceneBlockInfo frame = eae("assembler_matrix_frame");
+            SceneBlockInfo wall = eae("assembler_matrix_wall");
+            SceneBlockInfo pattern = eae("assembler_matrix_pattern");
+            SceneBlockInfo crafter = eae("assembler_matrix_crafter");
+            if (wall == SceneBlockInfo.EMPTY) wall = frame;
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][3][3];
-            for (PhantasiaBlockInfo[][] sl : g)
-                for (PhantasiaBlockInfo[] row : sl)
-                    Arrays.fill(row, PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][3][3];
+            for (SceneBlockInfo[][] sl : g)
+                for (SceneBlockInfo[] row : sl)
+                    Arrays.fill(row, SceneBlockInfo.EMPTY);
 
             for (int x = 0; x < 3; x++) {
                 for (int y = 0; y < 3; y++) {
@@ -144,12 +144,12 @@ public class EAEMultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static EAESceneDefinition makeExtendedPatternProvider() {
         EAESceneShape shape = new EAESceneShape(() -> {
-            PhantasiaBlockInfo expp = eae("ex_pattern_provider");
-            PhantasiaBlockInfo ma = ae2("molecular_assembler");
+            SceneBlockInfo expp = eae("ex_pattern_provider");
+            SceneBlockInfo ma = ae2("molecular_assembler");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][1][3];
-            for (PhantasiaBlockInfo[][] sl : g)
-                Arrays.fill(sl[0], PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][1][3];
+            for (SceneBlockInfo[][] sl : g)
+                Arrays.fill(sl[0], SceneBlockInfo.EMPTY);
 
             g[1][0][1] = expp;
             g[0][0][1] = ma;
@@ -182,13 +182,13 @@ public class EAEMultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static EAESceneDefinition makeOversizedInterface() {
         EAESceneShape shape = new EAESceneShape(() -> {
-            PhantasiaBlockInfo ovIface = eae("oversize_interface");
-            PhantasiaBlockInfo ctrl = ae2("controller");
-            PhantasiaBlockInfo drive = ae2("drive");
+            SceneBlockInfo ovIface = eae("oversize_interface");
+            SceneBlockInfo ctrl = ae2("controller");
+            SceneBlockInfo drive = ae2("drive");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][2][1];
-            for (PhantasiaBlockInfo[][] sl : g)
-                Arrays.fill(sl[0], PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][2][1];
+            for (SceneBlockInfo[][] sl : g)
+                Arrays.fill(sl[0], SceneBlockInfo.EMPTY);
 
             g[0][0][0] = ctrl;
             g[0][1][0] = drive;

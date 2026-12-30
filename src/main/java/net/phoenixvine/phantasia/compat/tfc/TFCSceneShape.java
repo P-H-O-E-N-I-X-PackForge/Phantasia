@@ -1,21 +1,21 @@
 package net.phoenixvine.phantasia.compat.tfc;
 
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.function.Supplier;
 
 public class TFCSceneShape implements IPhantasiaMultiblockShape {
 
-    private final Supplier<PhantasiaBlockInfo[][][]> factory;
-    private volatile PhantasiaBlockInfo[][][] cached;
+    private final Supplier<SceneBlockInfo[][][]> factory;
+    private volatile SceneBlockInfo[][][] cached;
 
-    public TFCSceneShape(Supplier<PhantasiaBlockInfo[][][]> factory) {
+    public TFCSceneShape(Supplier<SceneBlockInfo[][][]> factory) {
         this.factory = factory;
     }
 
     @Override
-    public PhantasiaBlockInfo[][][] getBlocks() {
+    public SceneBlockInfo[][][] getBlocks() {
         if (cached == null) {
             cached = factory.get();
         }

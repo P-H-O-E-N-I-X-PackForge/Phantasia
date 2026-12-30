@@ -10,10 +10,10 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.phoenixvine.phantasia.client.PhantasiaText;
-import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.CameraView;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 import net.phoenixvine.phantasia.client.screens.PhantasiaScreen;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaScenePattern;
 import net.phoenixvine.phantasia.common.data.scene.PhantasiaSceneData;
@@ -42,7 +42,7 @@ public class PhantasiaScenePlacementStepEditorScreen extends PhantasiaScreen
     private final PhantasiaSceneData data;
     private final int placementIndex;
 
-    private PhantasiaCamera camera;
+    private SceneCamera camera;
     private boolean isPanning = false;
 
     private int selectedStep = 0;
@@ -70,11 +70,11 @@ public class PhantasiaScenePlacementStepEditorScreen extends PhantasiaScreen
         super.init();
 
         if (camera == null && parent.camera != null) {
-            PhantasiaCamera pc = parent.camera;
-            camera = new PhantasiaCamera(pc.getYaw(), pc.getPitch(), pc.getZoom(),
+            SceneCamera pc = parent.camera;
+            camera = new SceneCamera(pc.getYaw(), pc.getPitch(), pc.getZoom(),
                     pc.getTargetX(), pc.getTargetY(), pc.getTargetZ());
         } else if (camera == null) {
-            camera = new PhantasiaCamera(-135f, -30f, 30f, 0f, 5f, 0f);
+            camera = new SceneCamera(-135f, -30f, 30f, 0f, 5f, 0f);
         }
 
         buildBoxes();
@@ -681,17 +681,17 @@ public class PhantasiaScenePlacementStepEditorScreen extends PhantasiaScreen
     }
 
     @Override
-    public PhantasiaWorldRenderer getRenderer() {
+    public SceneWorldRenderer getRenderer() {
         return parent.renderer;
     }
 
     @Override
-    public PhantasiaCamera getParentCamera() {
+    public SceneCamera getParentCamera() {
         return camera;
     }
 
     @Override
-    public PhantasiaTrackedDummyWorld getEditorLevel() {
+    public SceneTrackedDummyWorld getEditorLevel() {
         return parent.editorLevel;
     }
 

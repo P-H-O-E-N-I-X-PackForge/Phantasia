@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaLoadedPattern;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import dev.emi.emi.api.EmiApi;
 import dev.emi.emi.api.recipe.EmiRecipe;
@@ -168,7 +168,7 @@ public class PhantasiaMaterialCostScreen extends Screen {
         this.closePicker();
 
         Map<String, Block> nameToBlock = new LinkedHashMap<>();
-        for (PhantasiaBlockInfo info : pattern.blockMap.values()) {
+        for (SceneBlockInfo info : pattern.blockMap.values()) {
             BlockState state = info.getBlockState();
             if (state == null || state.isAir()) continue;
             Block block = state.getBlock();

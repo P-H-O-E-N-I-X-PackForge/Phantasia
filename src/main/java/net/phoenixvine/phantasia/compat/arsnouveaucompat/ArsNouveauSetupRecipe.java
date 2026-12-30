@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.phoenixvine.phantasia.common.multisetup.IPhantasiaSetupRecipe;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.List;
 import java.util.Map;
@@ -15,7 +15,7 @@ public class ArsNouveauSetupRecipe implements IPhantasiaSetupRecipe {
     private final ItemStack output;
     private final List<ItemStack> inputs;
     private final int sourceCost;
-    private final PhantasiaBlockInfo[][][] layout;
+    private final SceneBlockInfo[][][] layout;
     private final Map<BlockPos, ItemStack> itemPlacements;
 
     public ArsNouveauSetupRecipe(
@@ -23,7 +23,7 @@ public class ArsNouveauSetupRecipe implements IPhantasiaSetupRecipe {
                                  ItemStack output,
                                  List<ItemStack> inputs,
                                  int sourceCost,
-                                 PhantasiaBlockInfo[][][] layout,
+                                 SceneBlockInfo[][][] layout,
                                  Map<BlockPos, ItemStack> itemPlacements) {
         this.id = id;
         this.output = output;
@@ -54,7 +54,7 @@ public class ArsNouveauSetupRecipe implements IPhantasiaSetupRecipe {
     }
 
     @Override
-    public PhantasiaBlockInfo[][][] getLayout() {
+    public SceneBlockInfo[][][] getLayout() {
         return layout;
     }
 

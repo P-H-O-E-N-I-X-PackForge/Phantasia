@@ -8,11 +8,11 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.List;
 import java.util.Map;
@@ -30,14 +30,14 @@ public class CreateSceneDefinition implements IPhantasiaMultiblockDefinition {
     @Nullable
     private final PhantasiaScriptData scriptData;
 
-    private final Supplier<PhantasiaBlockInfo[][][]> blocksSupplier;
+    private final Supplier<SceneBlockInfo[][][]> blocksSupplier;
     @Nullable
-    private PhantasiaBlockInfo[][][] cachedBlocks;
+    private SceneBlockInfo[][][] cachedBlocks;
     @Nullable
     private ItemStack cachedIcon;
 
     public CreateSceneDefinition(String path, String displayName, String iconBlock,
-                                 Supplier<PhantasiaBlockInfo[][][]> blocksSupplier,
+                                 Supplier<SceneBlockInfo[][][]> blocksSupplier,
                                  @Nullable PhantasiaScriptData scriptData) {
         this.id = ResourceLocation.fromNamespaceAndPath("create", path);
         this.displayName = displayName;
@@ -47,7 +47,7 @@ public class CreateSceneDefinition implements IPhantasiaMultiblockDefinition {
         this.scriptData = scriptData;
     }
 
-    private PhantasiaBlockInfo[][][] resolveBlocks() {
+    private SceneBlockInfo[][][] resolveBlocks() {
         if (cachedBlocks == null) cachedBlocks = blocksSupplier.get();
         return cachedBlocks;
     }
@@ -117,8 +117,8 @@ public class CreateSceneDefinition implements IPhantasiaMultiblockDefinition {
     }
 
     @Override
-    public void applyWorkingState(PhantasiaTrackedDummyWorld level, Set<BlockPos> positions,
-                                  Map<BlockPos, PhantasiaBlockInfo> blockMap, boolean working) {
+    public void applyWorkingState(SceneTrackedDummyWorld level, Set<BlockPos> positions,
+                                  Map<BlockPos, SceneBlockInfo> blockMap, boolean working) {
         float targetSpeed = working ? WORKING_SPEED : 0f;
         for (BlockPos pos : positions) {
             BlockEntity be = level.getBlockEntity(pos);

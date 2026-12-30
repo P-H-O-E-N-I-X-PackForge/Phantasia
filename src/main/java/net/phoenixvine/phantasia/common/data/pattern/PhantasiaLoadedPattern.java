@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.block.state.BlockState;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScript;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import lombok.Getter;
 
@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 
 public class PhantasiaLoadedPattern {
 
-    public final Map<BlockPos, PhantasiaBlockInfo> blockMap;
+    public final Map<BlockPos, SceneBlockInfo> blockMap;
     public final Map<BlockPos, BlockPos> localToWorld;
     public final Map<BlockPos, BlockPos> worldToLocal;
     public final Set<BlockPos> baseplatePositions;
@@ -37,7 +37,7 @@ public class PhantasiaLoadedPattern {
     public final Runnable postWriteTask;
 
     public PhantasiaLoadedPattern(
-                                  Map<BlockPos, PhantasiaBlockInfo> blockMap,
+                                  Map<BlockPos, SceneBlockInfo> blockMap,
                                   Map<BlockPos, BlockPos> localToWorld,
                                   Set<BlockPos> baseplatePositions,
                                   BlockPos controllerWorldPos,
@@ -50,7 +50,7 @@ public class PhantasiaLoadedPattern {
     }
 
     public PhantasiaLoadedPattern(
-                                  Map<BlockPos, PhantasiaBlockInfo> blockMap,
+                                  Map<BlockPos, SceneBlockInfo> blockMap,
                                   Map<BlockPos, BlockPos> localToWorld,
                                   Set<BlockPos> baseplatePositions,
                                   BlockPos controllerWorldPos,
@@ -76,7 +76,7 @@ public class PhantasiaLoadedPattern {
 
         Map<String, Integer> counts = new LinkedHashMap<>();
         for (Map.Entry<BlockPos, BlockPos> e : localToWorld.entrySet()) {
-            PhantasiaBlockInfo info = blockMap.get(e.getValue());
+            SceneBlockInfo info = blockMap.get(e.getValue());
             if (info == null) continue;
             BlockState state = info.getBlockState();
             if (state == null || state.isAir()) continue;

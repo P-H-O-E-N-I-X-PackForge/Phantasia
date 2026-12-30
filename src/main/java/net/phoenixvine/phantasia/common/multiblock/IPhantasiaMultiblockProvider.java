@@ -2,7 +2,7 @@ package net.phoenixvine.phantasia.common.multiblock;
 
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,7 +15,7 @@ public interface IPhantasiaMultiblockProvider {
 
     Optional<IPhantasiaMultiblockDefinition> resolve(String machineId);
 
-    Optional<PhantasiaBlockInfo> resolveBlock(String id);
+    Optional<SceneBlockInfo> resolveBlock(String id);
 
     List<IPhantasiaMultiblockDefinition> getAllDefinitions();
 

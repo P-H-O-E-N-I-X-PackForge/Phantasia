@@ -3,11 +3,11 @@ package net.phoenixvine.phantasia.common.data.pattern;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScript;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import org.slf4j.Logger;
@@ -46,7 +46,7 @@ public final class PhantasiaPatternLoader {
                                                int shapeIndex,
                                                List<IPhantasiaMultiblockShape> shapes,
                                                PhantasiaScript script,
-                                               PhantasiaTrackedDummyWorld sharedLevel,
+                                               SceneTrackedDummyWorld sharedLevel,
                                                Consumer<PhantasiaLoadedPattern> onLoaded) {
         PhantasiaPatternLoader loader = new PhantasiaPatternLoader();
         loader.future = LOADER_POOL.submit(() -> loader.run(
@@ -71,7 +71,7 @@ public final class PhantasiaPatternLoader {
                      int shapeIndex,
                      List<IPhantasiaMultiblockShape> shapes,
                      PhantasiaScript script,
-                     PhantasiaTrackedDummyWorld sharedLevel,
+                     SceneTrackedDummyWorld sharedLevel,
                      Consumer<PhantasiaLoadedPattern> onLoaded) {
         try {
             PhantasiaLoadedPattern result = doLoad(definition, shapeIndex, shapes, script, sharedLevel);
@@ -97,7 +97,7 @@ public final class PhantasiaPatternLoader {
                                           int shapeIndex,
                                           List<IPhantasiaMultiblockShape> shapes,
                                           PhantasiaScript script,
-                                          PhantasiaTrackedDummyWorld sharedLevel) throws InterruptedException {
+                                          SceneTrackedDummyWorld sharedLevel) throws InterruptedException {
         BlockPos renderOrigin = new BlockPos(8, 50, 8);
         IPhantasiaMultiblockShape shape = shapes.get(shapeIndex);
         LOGGER.info("[Phantasia] Async load for {}", definition.getId());
@@ -108,11 +108,11 @@ public final class PhantasiaPatternLoader {
                                             IPhantasiaMultiblockDefinition definition,
                                             IPhantasiaMultiblockShape shape,
                                             BlockPos renderOrigin,
-                                            PhantasiaTrackedDummyWorld sharedLevel,
+                                            SceneTrackedDummyWorld sharedLevel,
                                             PhantasiaScript script) throws InterruptedException {
         phase = "Reading shape…";
 
-        PhantasiaBlockInfo[][][] raw = shape.getBlocks();
+        SceneBlockInfo[][][] raw = shape.getBlocks();
         int sxLen = raw.length;
         int syLen = sxLen > 0 ? raw[0].length : 0;
         int szLen = sxLen > 0 && syLen > 0 ? raw[0][0].length : 0;
@@ -123,14 +123,14 @@ public final class PhantasiaPatternLoader {
         int machineCount = countNonNull(raw);
         blocksTotal = baseplateCount + machineCount;
 
-        Map<BlockPos, PhantasiaBlockInfo> blockMap = new HashMap<>(blocksTotal);
+        Map<BlockPos, SceneBlockInfo> blockMap = new HashMap<>(blocksTotal);
         Map<BlockPos, BlockPos> localToWorld = new HashMap<>(machineCount);
         Set<BlockPos> baseplatePos = new HashSet<>(baseplateCount);
         Set<BlockPos> bePos = new HashSet<>();
 
         phase = "Reading baseplate…";
         var _baseplateState0 = net.phoenixvine.phantasia.utils.PhantasiaBaseplateConfig.currentBaseplateBlockState();
-        PhantasiaBlockInfo floor = _baseplateState0 != null ? PhantasiaBlockInfo.fromBlockState(_baseplateState0) :
+        SceneBlockInfo floor = _baseplateState0 != null ? SceneBlockInfo.fromBlockState(_baseplateState0) :
                 null;
 
         if (floor != null) for (int bx = -padX; bx < sxLen + padX; bx++) {
@@ -150,7 +150,7 @@ public final class PhantasiaPatternLoader {
                 for (int z = 0; z < raw[x][y].length; z++) {
                     if (Thread.interrupted()) throw new InterruptedException();
 
-                    PhantasiaBlockInfo info = raw[x][y][z];
+                    SceneBlockInfo info = raw[x][y][z];
                     if (info == null) continue;
 
                     BlockState state = info.getBlockState();
@@ -174,7 +174,7 @@ public final class PhantasiaPatternLoader {
         }
 
         phase = "Forming structure…";
-        final Map<BlockPos, PhantasiaBlockInfo> blockMapSnapshot = Map.copyOf(blockMap);
+        final Map<BlockPos, SceneBlockInfo> blockMapSnapshot = Map.copyOf(blockMap);
         final Map<BlockPos, BlockPos> localToWorldSnapshot = Map.copyOf(localToWorld);
         Runnable postWriteTask = () -> definition.onShapeLoaded(sharedLevel, renderOrigin, blockMapSnapshot,
                 localToWorldSnapshot);
@@ -183,8 +183,8 @@ public final class PhantasiaPatternLoader {
     }
 
     private static PhantasiaLoadedPattern buildResult(
-                                                      PhantasiaBlockInfo[][][] raw,
-                                                      Map<BlockPos, PhantasiaBlockInfo> blockMap,
+                                                      SceneBlockInfo[][][] raw,
+                                                      Map<BlockPos, SceneBlockInfo> blockMap,
                                                       Map<BlockPos, BlockPos> localToWorld,
                                                       Set<BlockPos> baseplatePos,
                                                       Set<BlockPos> bePos,
@@ -194,8 +194,8 @@ public final class PhantasiaPatternLoader {
     }
 
     private static PhantasiaLoadedPattern buildResult(
-                                                      PhantasiaBlockInfo[][][] raw,
-                                                      Map<BlockPos, PhantasiaBlockInfo> blockMap,
+                                                      SceneBlockInfo[][][] raw,
+                                                      Map<BlockPos, SceneBlockInfo> blockMap,
                                                       Map<BlockPos, BlockPos> localToWorld,
                                                       Set<BlockPos> baseplatePos,
                                                       Set<BlockPos> bePos,
@@ -218,11 +218,11 @@ public final class PhantasiaPatternLoader {
                 null, bePos, origin, minY, maxY, script, postWriteTask);
     }
 
-    private static int countNonNull(PhantasiaBlockInfo[][][] raw) {
+    private static int countNonNull(SceneBlockInfo[][][] raw) {
         int n = 0;
-        for (PhantasiaBlockInfo[][] layer : raw)
-            for (PhantasiaBlockInfo[] row : layer)
-                for (PhantasiaBlockInfo b : row) {
+        for (SceneBlockInfo[][] layer : raw)
+            for (SceneBlockInfo[] row : layer)
+                for (SceneBlockInfo b : row) {
                     if (b == null) continue;
                     net.minecraft.world.level.block.state.BlockState s = b.getBlockState();
                     if (s == null || s.isAir() ||

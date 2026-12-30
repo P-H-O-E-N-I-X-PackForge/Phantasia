@@ -19,13 +19,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaLoadedPattern;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.data.variant.PhantasiaVariantGroup;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import it.unimi.dsi.fastutil.ints.Int2IntArrayMap;
@@ -63,14 +63,14 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
     @Override
     public List<IPhantasiaMultiblockShape> getMatchingShapes() {
         if (cachedShapes == null) {
-            PhantasiaBlockInfo[][][] blocks = null;
+            SceneBlockInfo[][][] blocks = null;
             try {
                 blocks = previewBlocks(definition);
             } catch (Exception e) {
                 LOGGER.warn("[Phantasia] Could not build the preview shape of {}: {}", definition.getId(),
                         e.toString());
             }
-            final PhantasiaBlockInfo[][][] shape = blocks;
+            final SceneBlockInfo[][][] shape = blocks;
             cachedShapes = shape == null ? List.of() : List.of((IPhantasiaMultiblockShape) () -> shape);
             if (shape != null) {
                 int solid = 0;
@@ -109,8 +109,8 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
     }
 
     @Override
-    public void onShapeLoaded(PhantasiaTrackedDummyWorld level, BlockPos origin,
-                              Map<BlockPos, PhantasiaBlockInfo> blockMap, Map<BlockPos, BlockPos> localToWorld) {
+    public void onShapeLoaded(SceneTrackedDummyWorld level, BlockPos origin,
+                              Map<BlockPos, SceneBlockInfo> blockMap, Map<BlockPos, BlockPos> localToWorld) {
         MultiblockControllerMachine controller = null;
         for (BlockPos wp : localToWorld.values()) {
             try {
@@ -179,7 +179,7 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
     }
 
     @Override
-    public void setMachineWorking(PhantasiaTrackedDummyWorld level, boolean working) {
+    public void setMachineWorking(SceneTrackedDummyWorld level, boolean working) {
         if (level == null) return;
         try {
             for (var be : level.blockEntities.values()) {
@@ -192,8 +192,8 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
     }
 
     @Override
-    public void applyWorkingState(PhantasiaTrackedDummyWorld level, Set<BlockPos> positions,
-                                  Map<BlockPos, PhantasiaBlockInfo> blockMap, boolean working) {
+    public void applyWorkingState(SceneTrackedDummyWorld level, Set<BlockPos> positions,
+                                  Map<BlockPos, SceneBlockInfo> blockMap, boolean working) {
         if (level == null) return;
 
         try {
@@ -224,7 +224,7 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
                     next = ab.changeActive(current, working);
                 }
                 if (next != null && next != current)
-                    level.renderedBlocks.put(worldPos, PhantasiaBlockInfo.fromBlockState(next));
+                    level.renderedBlocks.put(worldPos, SceneBlockInfo.fromBlockState(next));
             } catch (Throwable ignored) {}
         }
     }
@@ -272,7 +272,7 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
         if (preview == null) return List.of();
 
         Map<String, List<BlockPos>> sigToLocal = new LinkedHashMap<>();
-        Map<String, List<PhantasiaBlockInfo[]>> sigToCandidates = new LinkedHashMap<>();
+        Map<String, List<SceneBlockInfo[]>> sigToCandidates = new LinkedHashMap<>();
 
         for (Map.Entry<BlockPos, BlockInfo> entry : preview.raw().entrySet()) {
             BlockInfo placed = entry.getValue();
@@ -290,27 +290,27 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
             }
             if (candidates == null || candidates.size() < 2) continue;
 
-            List<PhantasiaBlockInfo[]> componentCandidates = new ArrayList<>();
+            List<SceneBlockInfo[]> componentCandidates = new ArrayList<>();
             boolean valid = true;
             for (List<BlockInfo> component : candidates) {
                 if (component == null || component.isEmpty()) {
                     valid = false;
                     break;
                 }
-                PhantasiaBlockInfo[] cands = new PhantasiaBlockInfo[component.size()];
+                SceneBlockInfo[] cands = new SceneBlockInfo[component.size()];
                 for (int ci = 0; ci < cands.length; ci++) {
                     BlockInfo bi = component.get(ci);
-                    cands[ci] = bi != null ? PhantasiaBlockInfo.fromBlockState(bi.getBlockState()) :
-                            PhantasiaBlockInfo.EMPTY;
+                    cands[ci] = bi != null ? SceneBlockInfo.fromBlockState(bi.getBlockState()) :
+                            SceneBlockInfo.EMPTY;
                 }
                 componentCandidates.add(cands);
             }
             if (!valid) continue;
 
             List<String> sigParts = new ArrayList<>();
-            for (PhantasiaBlockInfo[] cands : componentCandidates) {
+            for (SceneBlockInfo[] cands : componentCandidates) {
                 List<String> ids = new ArrayList<>();
-                for (PhantasiaBlockInfo bi : cands) {
+                for (SceneBlockInfo bi : cands) {
                     if (bi == null || bi.getBlockState() == null) continue;
                     var rl = net.minecraft.core.registries.BuiltInRegistries.BLOCK
                             .getKey(bi.getBlockState().getBlock());
@@ -335,13 +335,13 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
             String groupId = machinePrefix + "::predicate_" + Integer.toUnsignedString(sig.hashCode(), 16);
             if (excludeIds.contains(groupId)) continue;
 
-            List<PhantasiaBlockInfo[]> componentCandidates = sigToCandidates.get(sig);
+            List<SceneBlockInfo[]> componentCandidates = sigToCandidates.get(sig);
             List<BlockState> options = new ArrayList<>();
             List<String> labels = new ArrayList<>();
 
-            for (PhantasiaBlockInfo[] cands : componentCandidates) {
+            for (SceneBlockInfo[] cands : componentCandidates) {
                 BlockState rep = null;
-                for (PhantasiaBlockInfo bi : cands) {
+                for (SceneBlockInfo bi : cands) {
                     if (bi != null && bi.getBlockState() != null && !bi.getBlockState().isAir()) {
                         rep = bi.getBlockState();
                         break;
@@ -364,7 +364,7 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
             for (BlockPos local : entry.getValue()) {
                 BlockPos world = pattern.localToWorld.get(local);
                 if (world == null) continue;
-                PhantasiaBlockInfo info = pattern.blockMap.get(world);
+                SceneBlockInfo info = pattern.blockMap.get(world);
                 if (info == null || info.getBlockState() == null) {
                     posMap.put(world, 0);
                     continue;
@@ -374,7 +374,7 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
                 int idx = 0;
                 outer:
                 for (int ci = 0; ci < componentCandidates.size(); ci++) {
-                    for (PhantasiaBlockInfo bi : componentCandidates.get(ci)) {
+                    for (SceneBlockInfo bi : componentCandidates.get(ci)) {
                         if (bi != null && bi.getBlockState() != null && bi.getBlockState().getBlock() == loaded) {
                             idx = ci;
                             break outer;
@@ -414,11 +414,11 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
         return "GTCEuMultiblockDefinition[" + definition.getId() + "]";
     }
 
-    private record Preview(PhantasiaBlockInfo[][][] blocks, Map<BlockPos, BlockInfo> raw, BlockPos min,
+    private record Preview(SceneBlockInfo[][][] blocks, Map<BlockPos, BlockInfo> raw, BlockPos min,
                            AbstractStructureHelper helper, IBlockPattern pattern, Direction front, Direction up,
                            Map<String, Set<BlockPos>> substructures) {}
 
-    public static PhantasiaBlockInfo[][][] previewBlocks(MultiblockMachineDefinition definition) {
+    public static SceneBlockInfo[][][] previewBlocks(MultiblockMachineDefinition definition) {
         Preview preview = buildPreview(definition);
         return preview == null ? null : preview.blocks();
     }
@@ -493,13 +493,13 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
         }
 
         BlockPos min = new BlockPos(minX, minY, minZ);
-        PhantasiaBlockInfo[][][] out = new PhantasiaBlockInfo[maxX - minX + 1][maxY - minY + 1][maxZ - minZ + 1];
-        for (var column : out) for (var row : column) java.util.Arrays.fill(row, PhantasiaBlockInfo.EMPTY);
+        SceneBlockInfo[][][] out = new SceneBlockInfo[maxX - minX + 1][maxY - minY + 1][maxZ - minZ + 1];
+        for (var column : out) for (var row : column) java.util.Arrays.fill(row, SceneBlockInfo.EMPTY);
         for (var entry : allBlocks.entrySet()) {
             BlockInfo info = entry.getValue();
             if (info == null || info.isAir()) continue;
             BlockPos p = entry.getKey();
-            out[p.getX() - minX][p.getY() - minY][p.getZ() - minZ] = PhantasiaBlockInfo
+            out[p.getX() - minX][p.getY() - minY][p.getZ() - minZ] = SceneBlockInfo
                     .fromBlockState(info.getBlockState());
         }
         Map<String, Set<BlockPos>> localBySub = new LinkedHashMap<>();

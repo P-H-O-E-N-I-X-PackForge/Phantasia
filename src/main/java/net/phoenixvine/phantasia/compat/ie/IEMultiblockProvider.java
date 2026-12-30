@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler;
 
@@ -47,7 +47,7 @@ public class IEMultiblockProvider implements IPhantasiaMultiblockProvider {
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         return Optional.empty();
     }
 

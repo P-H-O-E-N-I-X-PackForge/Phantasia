@@ -4,7 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.*;
 import java.util.concurrent.ExecutorService;
@@ -29,7 +29,7 @@ public final class PhantasiaPatternLoader {
 
     public static final class Result {
 
-        public final Map<BlockPos, PhantasiaBlockInfo> blockMap;
+        public final Map<BlockPos, SceneBlockInfo> blockMap;
 
         public final Map<BlockPos, BlockPos> localToWorld;
 
@@ -46,7 +46,7 @@ public final class PhantasiaPatternLoader {
 
         public final int blockCount;
 
-        Result(Map<BlockPos, PhantasiaBlockInfo> blockMap,
+        Result(Map<BlockPos, SceneBlockInfo> blockMap,
                Map<BlockPos, BlockPos> localToWorld,
                Set<BlockPos> baseplatePositions,
                Set<BlockPos> bePositions,
@@ -99,7 +99,7 @@ public final class PhantasiaPatternLoader {
         try {
             BlockPos origin = new BlockPos(0, 50, 0);
 
-            PhantasiaBlockInfo[][][] raw = shape.getBlocks();
+            SceneBlockInfo[][][] raw = shape.getBlocks();
             int sxLen = raw.length;
             int syLen = sxLen > 0 ? raw[0].length : 0;
             int szLen = sxLen > 0 && syLen > 0 ? raw[0][0].length : 0;
@@ -107,10 +107,10 @@ public final class PhantasiaPatternLoader {
             int padZ = Math.max(2, szLen / 2 + 1);
 
             var _baseplateState = net.phoenixvine.phantasia.utils.PhantasiaBaseplateConfig.currentBaseplateBlockState();
-            PhantasiaBlockInfo floor = _baseplateState != null ? PhantasiaBlockInfo.fromBlockState(_baseplateState) :
+            SceneBlockInfo floor = _baseplateState != null ? SceneBlockInfo.fromBlockState(_baseplateState) :
                     null;
 
-            Map<BlockPos, PhantasiaBlockInfo> blockMap = new HashMap<>();
+            Map<BlockPos, SceneBlockInfo> blockMap = new HashMap<>();
             Map<BlockPos, BlockPos> localToWorld = new HashMap<>();
             Set<BlockPos> baseplatePos = new HashSet<>();
             Set<BlockPos> bePos = new HashSet<>();
@@ -130,7 +130,7 @@ public final class PhantasiaPatternLoader {
                     for (int z = 0; z < raw[x][y].length; z++) {
                         if (Thread.interrupted() || cancelled) return;
 
-                        PhantasiaBlockInfo info = raw[x][y][z];
+                        SceneBlockInfo info = raw[x][y][z];
                         if (info == null) {
                             progress.incrementAndGet();
                             continue;

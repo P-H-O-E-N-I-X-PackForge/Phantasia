@@ -9,7 +9,7 @@ import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinitio
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
 import net.phoenixvine.phantasia.compat.ie.IEMultiblockDefinition;
 import net.phoenixvine.phantasia.compat.ie.IEMultiblockProvider;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler;
 
@@ -56,7 +56,7 @@ public class IPMultiblockProvider implements IPhantasiaMultiblockProvider {
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         return Optional.empty();
     }
 

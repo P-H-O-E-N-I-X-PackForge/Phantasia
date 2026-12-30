@@ -2,10 +2,10 @@ package net.phoenixvine.phantasia.client;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.phoenixvine.phantasia.client.render.BlockStateResolver;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
-import net.phoenixvine.phantasia.client.render.SceneSettings;
+import net.phoenixvine.wiki.client.scene.BlockStateResolver;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
+import net.phoenixvine.wiki.client.scene.SceneSettings;
 import net.phoenixvine.phantasia.common.data.variant.PhantasiaVariantState;
 import net.phoenixvine.phantasia.configs.PhantasiaConfigs;
 
@@ -19,13 +19,13 @@ public final class PhantasiaRenderers {
     private PhantasiaRenderers() {}
 
     /** For screens that need hover picking. */
-    public static PhantasiaWorldRenderer interactive(PhantasiaTrackedDummyWorld world) {
-        return new PhantasiaWorldRenderer(world, settings(true), VARIANTS);
+    public static SceneWorldRenderer interactive(SceneTrackedDummyWorld world) {
+        return new SceneWorldRenderer(world, settings(true), VARIANTS);
     }
 
     /** For embedded previews: no depth readback. */
-    public static PhantasiaWorldRenderer preview(PhantasiaTrackedDummyWorld world) {
-        return new PhantasiaWorldRenderer(world, settings(false), VARIANTS);
+    public static SceneWorldRenderer preview(SceneTrackedDummyWorld world) {
+        return new SceneWorldRenderer(world, settings(false), VARIANTS);
     }
 
     private static SceneSettings settings(boolean picking) {
@@ -33,11 +33,11 @@ public final class PhantasiaRenderers {
 
             @Override
             public int streamingThreshold() {
-                if (PhantasiaConfigs.INSTANCE == null) return PhantasiaWorldRenderer.STREAMING_THRESHOLD;
+                if (PhantasiaConfigs.INSTANCE == null) return SceneWorldRenderer.STREAMING_THRESHOLD;
                 return switch (PhantasiaConfigs.INSTANCE.phantasiaUI.streamingMode) {
                     case PERFORMANCE -> 500;
                     case QUALITY -> 20_000;
-                    default -> PhantasiaWorldRenderer.STREAMING_THRESHOLD;
+                    default -> SceneWorldRenderer.STREAMING_THRESHOLD;
                 };
             }
 

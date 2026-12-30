@@ -15,11 +15,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.client.camera.LerpType;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.CameraView;
+import net.phoenixvine.wiki.client.scene.camera.LerpType;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 import net.phoenixvine.phantasia.client.screens.editors.PhantasiaSceneEditorScreen;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaScenePattern;
 import net.phoenixvine.phantasia.common.data.scene.PhantasiaSceneData;
@@ -45,11 +45,11 @@ public class PhantasiaSceneViewerScreen extends PhantasiaScreen {
     private final Screen parent;
     private PhantasiaSceneData data;
 
-    private PhantasiaTrackedDummyWorld level;
-    private PhantasiaWorldRenderer renderer;
+    private SceneTrackedDummyWorld level;
+    private SceneWorldRenderer renderer;
     private PhantasiaScenePattern pattern;
 
-    private PhantasiaCamera camera;
+    private SceneCamera camera;
     private boolean isPanning = false;
 
     private boolean playing = true;
@@ -80,10 +80,10 @@ public class PhantasiaSceneViewerScreen extends PhantasiaScreen {
     protected void init() {
         super.init();
 
-        net.phoenixvine.phantasia.client.render.PhantasiaParticleEngine.init();
+        net.phoenixvine.wiki.client.scene.SceneParticleEngine.init();
 
         if (renderer == null) {
-            level = new PhantasiaTrackedDummyWorld();
+            level = new SceneTrackedDummyWorld();
             level.clearSceneEntities();
             pattern = PhantasiaScenePattern.build(data, level);
 
@@ -114,7 +114,7 @@ public class PhantasiaSceneViewerScreen extends PhantasiaScreen {
 
     private void initCamera() {
         if (pattern == null || pattern.placements.isEmpty()) {
-            camera = new PhantasiaCamera(-135f, -30f, 30f, 0f, 5f, 0f);
+            camera = new SceneCamera(-135f, -30f, 30f, 0f, 5f, 0f);
             if (net.phoenixvine.phantasia.configs.PhantasiaConfigs.INSTANCE != null)
                 camera.setLocked(
                         net.phoenixvine.phantasia.configs.PhantasiaConfigs.INSTANCE.phantasiaUI.scriptLockCamera);
@@ -130,7 +130,7 @@ public class PhantasiaSceneViewerScreen extends PhantasiaScreen {
         float midY = (pattern.minY + pattern.maxY) * 0.5f + 0.5f;
         float spanH = pattern.maxY - pattern.minY + 1;
         float dist = 20f + Math.max(0, spanH - 6) * 2f;
-        camera = new PhantasiaCamera(-135f, -30f, dist, midX, midY, midZ);
+        camera = new SceneCamera(-135f, -30f, dist, midX, midY, midZ);
         camera.setFloorY(pattern.minY + 0.5f);
         if (net.phoenixvine.phantasia.configs.PhantasiaConfigs.INSTANCE != null) {
             boolean locked = net.phoenixvine.phantasia.configs.PhantasiaConfigs.INSTANCE.phantasiaUI.scriptLockCamera;
@@ -162,7 +162,7 @@ public class PhantasiaSceneViewerScreen extends PhantasiaScreen {
             for (BlockPos wp : pe.worldPositions) posWorking.put(wp, effective);
         }
         level.clearPostTickHooks();
-        for (java.util.Map.Entry<BlockPos, net.phoenixvine.phantasia.utils.PhantasiaBlockInfo> e : pattern.mergedBlockMap
+        for (java.util.Map.Entry<BlockPos, net.phoenixvine.wiki.scene.SceneBlockInfo> e : pattern.mergedBlockMap
                 .entrySet()) {
             if (!e.getValue().getBlockState().is(Blocks.BEACON)) continue;
             final BlockPos bPos = e.getKey();
@@ -177,7 +177,7 @@ public class PhantasiaSceneViewerScreen extends PhantasiaScreen {
             if (be instanceof BeaconBlockEntity beacon) forceBeaconSections(beacon, beaconWorking);
         }
 
-        for (java.util.Map.Entry<BlockPos, net.phoenixvine.phantasia.utils.PhantasiaBlockInfo> e : pattern.mergedBlockMap
+        for (java.util.Map.Entry<BlockPos, net.phoenixvine.wiki.scene.SceneBlockInfo> e : pattern.mergedBlockMap
                 .entrySet()) {
             if (!e.getValue().getBlockState().is(Blocks.CONDUIT)) continue;
             final BlockPos cPos = e.getKey();
@@ -272,7 +272,7 @@ public class PhantasiaSceneViewerScreen extends PhantasiaScreen {
                     net.minecraft.nbt.CompoundTag nbt = be.saveWithoutMetadata(be.getLevel().registryAccess());
                     net.minecraft.world.level.block.state.BlockState currentState = level.getBlockState(worldPos);
                     level.renderedBlocks.put(worldPos,
-                            net.phoenixvine.phantasia.utils.PhantasiaBlockInfo.fromBlockStateAndNbt(currentState, nbt));
+                            net.phoenixvine.wiki.scene.SceneBlockInfo.fromBlockStateAndNbt(currentState, nbt));
                     level.blockEntities.put(worldPos, be);
                     rebakePos.add(worldPos);
                 }
@@ -718,7 +718,7 @@ public class PhantasiaSceneViewerScreen extends PhantasiaScreen {
             renderer.close();
             renderer = null;
         }
-        net.phoenixvine.phantasia.client.render.PhantasiaParticleEngine.destroy();
+        net.phoenixvine.wiki.client.scene.SceneParticleEngine.destroy();
         Minecraft.getInstance().setScreen(parent);
     }
 

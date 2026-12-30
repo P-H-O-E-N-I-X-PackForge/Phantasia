@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.*;
 
@@ -43,14 +43,14 @@ public class GTCEuMultiblockProvider implements IPhantasiaMultiblockProvider {
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         try {
             ResourceLocation rl = id.contains(":") ? ResourceLocation.parse(id) :
                     ResourceLocation.fromNamespaceAndPath("gtceu", id);
             MachineDefinition def = GTRegistries.MACHINES.get(rl);
             if (def != null) {
                 var block = def.getBlock();
-                if (block != null) return Optional.of(PhantasiaBlockInfo.fromBlockState(block.defaultBlockState()));
+                if (block != null) return Optional.of(SceneBlockInfo.fromBlockState(block.defaultBlockState()));
             }
         } catch (Exception ignored) {}
         return Optional.empty();

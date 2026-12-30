@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -35,10 +35,10 @@ public final class PhantasiaMultiblockRegistry {
         return Optional.empty();
     }
 
-    public static Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public static Optional<SceneBlockInfo> resolveBlock(String id) {
         for (IPhantasiaMultiblockProvider p : PROVIDERS) {
             if (!p.isAvailable()) continue;
-            Optional<PhantasiaBlockInfo> r = p.resolveBlock(id);
+            Optional<SceneBlockInfo> r = p.resolveBlock(id);
             if (r.isPresent()) return r;
         }
 
@@ -47,7 +47,7 @@ public final class PhantasiaMultiblockRegistry {
                     ResourceLocation.fromNamespaceAndPath("minecraft", id);
             var block = BuiltInRegistries.BLOCK.get(rl);
             if (block != null && block != Blocks.AIR)
-                return Optional.of(PhantasiaBlockInfo.fromBlockState(block.defaultBlockState()));
+                return Optional.of(SceneBlockInfo.fromBlockState(block.defaultBlockState()));
         } catch (Exception ignored) {}
         return Optional.empty();
     }

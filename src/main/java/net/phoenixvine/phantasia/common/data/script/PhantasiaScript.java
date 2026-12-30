@@ -2,7 +2,7 @@ package net.phoenixvine.phantasia.common.data.script;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
-import net.phoenixvine.phantasia.client.camera.LerpType;
+import net.phoenixvine.wiki.client.scene.camera.LerpType;
 import net.phoenixvine.phantasia.client.screens.PhantasiaSceneScreen;
 import net.phoenixvine.phantasia.common.PhantasiaParticleEffect;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaLoadedPattern;

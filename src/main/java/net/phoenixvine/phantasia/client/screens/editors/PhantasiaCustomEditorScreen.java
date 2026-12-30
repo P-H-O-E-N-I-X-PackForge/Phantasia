@@ -13,10 +13,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.phoenixvine.phantasia.client.PhantasiaText;
-import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.CameraView;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 import net.phoenixvine.phantasia.client.screens.PhantasiaSceneScreen;
 import net.phoenixvine.phantasia.compat.custom.PhantasiaCustomLayout;
 import net.phoenixvine.phantasia.compat.custom.PhantasiaCustomMultiblockDefinition;
@@ -50,9 +50,9 @@ public class PhantasiaCustomEditorScreen extends Screen {
     private int gridSizeX = 3;
     private int gridSizeZ = 3;
 
-    private PhantasiaTrackedDummyWorld dummyWorld;
-    private PhantasiaWorldRenderer renderer;
-    private PhantasiaCamera camera;
+    private SceneTrackedDummyWorld dummyWorld;
+    private SceneWorldRenderer renderer;
+    private SceneCamera camera;
     private boolean isPanning = false;
 
     private EditBox nameField;
@@ -104,13 +104,13 @@ public class PhantasiaCustomEditorScreen extends Screen {
     }
 
     private void initPreview() {
-        if (dummyWorld == null) dummyWorld = new PhantasiaTrackedDummyWorld();
+        if (dummyWorld == null) dummyWorld = new SceneTrackedDummyWorld();
         if (renderer != null) {
             renderer.close();
             renderer = null;
         }
         renderer = net.phoenixvine.phantasia.client.PhantasiaRenderers.interactive(dummyWorld);
-        camera = new PhantasiaCamera(20f, 5f, 40f, 0f, 0f, 0f);
+        camera = new SceneCamera(20f, 5f, 40f, 0f, 0f, 0f);
         rebuildPreview();
     }
 

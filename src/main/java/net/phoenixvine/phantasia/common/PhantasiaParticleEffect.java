@@ -86,7 +86,7 @@ public record PhantasiaParticleEffect(
             case PRESET -> emitPreset(level, cx, cy, cz, random);
             case VANILLA -> emitVanilla(level, cx, cy, cz, random);
             case AMBIENT -> {
-                if (level instanceof net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld w) {
+                if (level instanceof net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld w) {
                     w.tickAnimateForPos(worldPos, random);
                 }
             }

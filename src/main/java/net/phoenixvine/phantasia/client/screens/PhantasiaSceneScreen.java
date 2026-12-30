@@ -18,11 +18,11 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.phoenixvine.phantasia.Phantasia;
 import net.phoenixvine.phantasia.client.PhantasiaText;
-import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.client.camera.LerpType;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.CameraView;
+import net.phoenixvine.wiki.client.scene.camera.LerpType;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 import net.phoenixvine.phantasia.client.screens.editors.PhantasiaScriptEditorScreen;
 import net.phoenixvine.phantasia.client.screens.subscreen.*;
 import net.phoenixvine.phantasia.common.data.guides.PhantasiaGuideData;
@@ -42,7 +42,7 @@ import net.phoenixvine.phantasia.common.multiblock.PhantasiaMultiblockRegistry;
 import net.phoenixvine.phantasia.compat.arsnouveaucompat.ArsNouveauScriptEditorScreen;
 import net.phoenixvine.phantasia.configs.PhantasiaConfigs;
 import net.phoenixvine.phantasia.integration.emi.EmiCompat;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 import net.phoenixvine.phantasia.utils.PhantasiaThemeUtils;
 import net.phoenixvine.phantasia.utils.PhantasiaUIUtils;
 
@@ -60,7 +60,7 @@ public class PhantasiaSceneScreen extends Screen {
     @Override
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {}
 
-    public static PhantasiaTrackedDummyWorld SHARED_LEVEL;
+    public static SceneTrackedDummyWorld SHARED_LEVEL;
 
     private static boolean machineWorking = false;
     private static final int REGION_SIZE = 512;
@@ -121,12 +121,12 @@ public class PhantasiaSceneScreen extends Screen {
 
     private PhantasiaPatternLoader asyncLoader;
 
-    public PhantasiaWorldRenderer renderer;
+    public SceneWorldRenderer renderer;
 
     private int shapeIndex = 0;
     public List<IPhantasiaMultiblockShape> availableShapes = new ArrayList<>();
 
-    private PhantasiaCamera camera;
+    private SceneCamera camera;
     private boolean isPanning = false;
 
     private boolean playing = PhantasiaConfigs.INSTANCE == null ||
@@ -201,13 +201,13 @@ public class PhantasiaSceneScreen extends Screen {
         applyVisibility();
     }
 
-    private List<PhantasiaBlockInfo> coilTiers = new ArrayList<>();
+    private List<SceneBlockInfo> coilTiers = new ArrayList<>();
 
-    private PhantasiaCamera buildFreshCamera() {
+    private SceneCamera buildFreshCamera() {
         float[] yp = resolveStartingYawPitch();
         float zoom = resolveStartingZoom();
         float[] target = resolveTarget();
-        PhantasiaCamera cam = new PhantasiaCamera(yp[0], yp[1], zoom,
+        SceneCamera cam = new SceneCamera(yp[0], yp[1], zoom,
                 target[0], target[1], target[2]);
         if (pattern != null) cam.setFloorY(pattern.origin.getY() + 0.5f);
         if (PhantasiaConfigs.INSTANCE != null) {
@@ -321,7 +321,7 @@ public class PhantasiaSceneScreen extends Screen {
         SHARED_LEVEL.blockEntities.clear();
         SHARED_LEVEL.addBlocks(p.blockMap);
         for (BlockPos beWorldPos : p.blockEntityWorldPos) {
-            PhantasiaBlockInfo info = p.blockMap.get(beWorldPos);
+            SceneBlockInfo info = p.blockMap.get(beWorldPos);
             if (info != null && info.getBlockState().getBlock() instanceof EntityBlock eb) {
                 BlockEntity be = eb.newBlockEntity(beWorldPos, info.getBlockState());
                 if (be != null) {
@@ -393,7 +393,7 @@ public class PhantasiaSceneScreen extends Screen {
     private PhantasiaLoadedPattern loadPattern(IPhantasiaMultiblockShape shape) {
         BlockPos renderOrigin = new BlockPos(8, 50, 8);
         int blockCount = countBlocks(shape.getBlocks());
-        if (blockCount <= PhantasiaWorldRenderer.STREAMING_THRESHOLD) {
+        if (blockCount <= SceneWorldRenderer.STREAMING_THRESHOLD) {
             net.phoenixvine.phantasia.Phantasia.LOGGER.info(
                     "[Phantasia] Sync load ({} blocks) for {}", blockCount, definition.getId());
             return loadPatternCold(shape, renderOrigin);
@@ -411,11 +411,11 @@ public class PhantasiaSceneScreen extends Screen {
         }
     }
 
-    private static int countBlocks(PhantasiaBlockInfo[][][] raw) {
+    private static int countBlocks(SceneBlockInfo[][][] raw) {
         int n = 0;
-        for (PhantasiaBlockInfo[][] layer : raw)
-            for (PhantasiaBlockInfo[] row : layer)
-                for (PhantasiaBlockInfo b : row) {
+        for (SceneBlockInfo[][] layer : raw)
+            for (SceneBlockInfo[] row : layer)
+                for (SceneBlockInfo b : row) {
                     if (b == null) continue;
                     net.minecraft.world.level.block.state.BlockState s = b.getBlockState();
                     if (s == null || s.isAir() ||
@@ -430,15 +430,15 @@ public class PhantasiaSceneScreen extends Screen {
         SHARED_LEVEL.renderedBlocks.clear();
         SHARED_LEVEL.blockEntities.clear();
 
-        PhantasiaBlockInfo[][][] raw = shape.getBlocks();
-        Map<BlockPos, PhantasiaBlockInfo> blockMap = new HashMap<>();
+        SceneBlockInfo[][][] raw = shape.getBlocks();
+        Map<BlockPos, SceneBlockInfo> blockMap = new HashMap<>();
         Map<BlockPos, BlockPos> localToWorld = new HashMap<>();
         Set<BlockPos> baseplatePos = new HashSet<>();
         Set<BlockPos> bePos = new HashSet<>();
         BlockPos controllerWP = null;
 
         var _baseplateState0 = net.phoenixvine.phantasia.utils.PhantasiaBaseplateConfig.currentBaseplateBlockState();
-        PhantasiaBlockInfo floor = _baseplateState0 != null ? PhantasiaBlockInfo.fromBlockState(_baseplateState0) :
+        SceneBlockInfo floor = _baseplateState0 != null ? SceneBlockInfo.fromBlockState(_baseplateState0) :
                 null;
         int sxLen = raw.length;
         int szLen = sxLen > 0 && raw[0].length > 0 ? raw[0][0].length : 0;
@@ -456,7 +456,7 @@ public class PhantasiaSceneScreen extends Screen {
         for (int x = 0; x < raw.length; x++)
             for (int y = 0; y < raw[x].length; y++)
                 for (int z = 0; z < raw[x][y].length; z++) {
-                    PhantasiaBlockInfo info = raw[x][y][z];
+                    SceneBlockInfo info = raw[x][y][z];
                     if (info == null) continue;
 
                     BlockState state = info.getBlockState();
@@ -495,7 +495,7 @@ public class PhantasiaSceneScreen extends Screen {
         if (pattern == null || SHARED_LEVEL == null) return;
         PhantasiaScriptData scriptData = script != null ? script.getSourceData() : null;
         BlockPos origin = pattern.origin;
-        Map<BlockPos, net.phoenixvine.phantasia.utils.PhantasiaBlockInfo> blockMap = new java.util.HashMap<>(
+        Map<BlockPos, net.phoenixvine.wiki.scene.SceneBlockInfo> blockMap = new java.util.HashMap<>(
                 pattern.blockMap);
         Map<BlockPos, BlockPos> localToWorld = new java.util.HashMap<>(pattern.localToWorld);
         com.mojang.blaze3d.systems.RenderSystem.recordRenderCall(
@@ -503,8 +503,8 @@ public class PhantasiaSceneScreen extends Screen {
     }
 
     private PhantasiaLoadedPattern finalisePattern(
-                                                   PhantasiaBlockInfo[][][] raw,
-                                                   Map<BlockPos, PhantasiaBlockInfo> blockMap,
+                                                   SceneBlockInfo[][][] raw,
+                                                   Map<BlockPos, SceneBlockInfo> blockMap,
                                                    Map<BlockPos, BlockPos> localToWorld,
                                                    Set<BlockPos> baseplatePos,
                                                    Set<BlockPos> bePos,
@@ -575,9 +575,9 @@ public class PhantasiaSceneScreen extends Screen {
 
     private static int countBlocks(IPhantasiaMultiblockShape shape) {
         int count = 0;
-        for (PhantasiaBlockInfo[][] layer : shape.getBlocks())
-            for (PhantasiaBlockInfo[] row : layer)
-                for (PhantasiaBlockInfo b : row)
+        for (SceneBlockInfo[][] layer : shape.getBlocks())
+            for (SceneBlockInfo[] row : layer)
+                for (SceneBlockInfo b : row)
                     if (b != null && b.getBlockState() != null && !b.getBlockState().isAir())
                         count++;
         return count;
@@ -642,7 +642,7 @@ public class PhantasiaSceneScreen extends Screen {
                 onClose();
                 return;
             }
-            SHARED_LEVEL = new PhantasiaTrackedDummyWorld();
+            SHARED_LEVEL = new SceneTrackedDummyWorld();
 
         }
 
@@ -677,7 +677,7 @@ public class PhantasiaSceneScreen extends Screen {
             renderer.requestBake();
         }
 
-        net.phoenixvine.phantasia.client.render.PhantasiaParticleEngine.init();
+        net.phoenixvine.wiki.client.scene.SceneParticleEngine.init();
         SHARED_LEVEL.clearSceneEntities();
 
         if (camera == null) {
@@ -958,7 +958,7 @@ public class PhantasiaSceneScreen extends Screen {
 
     private int detectCoilIndex(PhantasiaLoadedPattern pat) {
         if (pat == null || coilTiers.isEmpty()) return 0;
-        for (PhantasiaBlockInfo info : pat.blockMap.values()) {
+        for (SceneBlockInfo info : pat.blockMap.values()) {
             var block = info.getBlockState().getBlock();
             for (int i = 0; i < coilTiers.size(); i++) {
                 if (coilTiers.get(i).getBlockState().getBlock() == block) return i;
@@ -1969,7 +1969,7 @@ public class PhantasiaSceneScreen extends Screen {
             renderer.close();
             renderer = null;
         }
-        net.phoenixvine.phantasia.client.render.PhantasiaParticleEngine.destroy();
+        net.phoenixvine.wiki.client.scene.SceneParticleEngine.destroy();
         PhantasiaVariantState.get().clear();
         positionToVariantGroupCache.clear();
         cacheInitialized = false;

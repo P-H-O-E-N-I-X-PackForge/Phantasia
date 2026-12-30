@@ -11,7 +11,7 @@ import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,7 +58,7 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         return Optional.empty();
     }
 
@@ -72,8 +72,8 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
     }
 
     private static IPhantasiaMultiblockDefinition buildBeacon() {
-        PhantasiaBlockInfo iron = b(Blocks.IRON_BLOCK.defaultBlockState());
-        PhantasiaBlockInfo beacon = b(Blocks.BEACON.defaultBlockState());
+        SceneBlockInfo iron = b(Blocks.IRON_BLOCK.defaultBlockState());
+        SceneBlockInfo beacon = b(Blocks.BEACON.defaultBlockState());
 
         List<IPhantasiaMultiblockShape> shapes = new ArrayList<>();
         for (int tier = 1; tier <= 4; tier++)
@@ -119,11 +119,11 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
     }
 
     private static IPhantasiaMultiblockDefinition buildNetherPortal() {
-        PhantasiaBlockInfo obsidian = b(Blocks.OBSIDIAN.defaultBlockState());
-        PhantasiaBlockInfo portal = b(Blocks.NETHER_PORTAL.defaultBlockState()
+        SceneBlockInfo obsidian = b(Blocks.OBSIDIAN.defaultBlockState());
+        SceneBlockInfo portal = b(Blocks.NETHER_PORTAL.defaultBlockState()
                 .setValue(BlockStateProperties.HORIZONTAL_AXIS, net.minecraft.core.Direction.Axis.X));
 
-        PhantasiaBlockInfo[][][] grid = new PhantasiaBlockInfo[4][5][1];
+        SceneBlockInfo[][][] grid = new SceneBlockInfo[4][5][1];
         for (int x = 0; x < 4; x++) {
             for (int y = 0; y < 5; y++) {
                 boolean edge = x == 0 || x == 3 || y == 0 || y == 4;
@@ -156,9 +156,9 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
         BlockState frameWE = frameW.setValue(net.minecraft.world.level.block.EndPortalFrameBlock.HAS_EYE, true);
         BlockState frameEE = frameE.setValue(net.minecraft.world.level.block.EndPortalFrameBlock.HAS_EYE, true);
 
-        PhantasiaBlockInfo endPortal = b(Blocks.END_PORTAL.defaultBlockState());
+        SceneBlockInfo endPortal = b(Blocks.END_PORTAL.defaultBlockState());
 
-        PhantasiaBlockInfo[][][] grid = new PhantasiaBlockInfo[5][1][5];
+        SceneBlockInfo[][][] grid = new SceneBlockInfo[5][1][5];
         grid[1][0][0] = b(frameNE);
         grid[2][0][0] = b(frameNE);
         grid[3][0][0] = b(frameNE);
@@ -205,10 +205,10 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
     }
 
     private static IPhantasiaMultiblockDefinition buildConduit() {
-        PhantasiaBlockInfo prismarine = b(Blocks.PRISMARINE.defaultBlockState());
-        PhantasiaBlockInfo conduit = b(Blocks.CONDUIT.defaultBlockState());
+        SceneBlockInfo prismarine = b(Blocks.PRISMARINE.defaultBlockState());
+        SceneBlockInfo conduit = b(Blocks.CONDUIT.defaultBlockState());
 
-        PhantasiaBlockInfo[][][] grid = new PhantasiaBlockInfo[5][5][5];
+        SceneBlockInfo[][][] grid = new SceneBlockInfo[5][5][5];
         for (int a = 0; a < 5; a++) {
             for (int bv = 0; bv < 5; bv++) {
                 boolean edge = a == 0 || a == 4 || bv == 0 || bv == 4;
@@ -236,10 +236,10 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
     }
 
     private static IPhantasiaMultiblockDefinition buildEnchantingSetup() {
-        PhantasiaBlockInfo table = b(Blocks.ENCHANTING_TABLE.defaultBlockState());
-        PhantasiaBlockInfo bookshelf = b(Blocks.BOOKSHELF.defaultBlockState());
+        SceneBlockInfo table = b(Blocks.ENCHANTING_TABLE.defaultBlockState());
+        SceneBlockInfo bookshelf = b(Blocks.BOOKSHELF.defaultBlockState());
 
-        PhantasiaBlockInfo[][][] grid = new PhantasiaBlockInfo[5][2][5];
+        SceneBlockInfo[][][] grid = new SceneBlockInfo[5][2][5];
         grid[2][0][2] = table;
         for (int x = 0; x < 5; x++) {
             for (int z = 0; z < 5; z++) {
@@ -265,10 +265,10 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
     }
 
     private static IPhantasiaMultiblockDefinition buildWither() {
-        PhantasiaBlockInfo sand = b(Blocks.SOUL_SAND.defaultBlockState());
-        PhantasiaBlockInfo skull = b(Blocks.WITHER_SKELETON_SKULL.defaultBlockState());
+        SceneBlockInfo sand = b(Blocks.SOUL_SAND.defaultBlockState());
+        SceneBlockInfo skull = b(Blocks.WITHER_SKELETON_SKULL.defaultBlockState());
 
-        PhantasiaBlockInfo[][][] grid = new PhantasiaBlockInfo[3][3][1];
+        SceneBlockInfo[][][] grid = new SceneBlockInfo[3][3][1];
         grid[1][0][0] = sand;
         grid[1][1][0] = sand;
         grid[0][1][0] = sand;
@@ -292,10 +292,10 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
     }
 
     private static IPhantasiaMultiblockDefinition buildIronGolem() {
-        PhantasiaBlockInfo iron = b(Blocks.IRON_BLOCK.defaultBlockState());
-        PhantasiaBlockInfo pumpkin = b(Blocks.CARVED_PUMPKIN.defaultBlockState());
+        SceneBlockInfo iron = b(Blocks.IRON_BLOCK.defaultBlockState());
+        SceneBlockInfo pumpkin = b(Blocks.CARVED_PUMPKIN.defaultBlockState());
 
-        PhantasiaBlockInfo[][][] grid = new PhantasiaBlockInfo[3][3][1];
+        SceneBlockInfo[][][] grid = new SceneBlockInfo[3][3][1];
         grid[1][0][0] = iron;
         grid[0][1][0] = iron;
         grid[1][1][0] = iron;
@@ -315,10 +315,10 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
     }
 
     private static IPhantasiaMultiblockDefinition buildSnowGolem() {
-        PhantasiaBlockInfo snow = b(Blocks.SNOW_BLOCK.defaultBlockState());
-        PhantasiaBlockInfo pumpkin = b(Blocks.CARVED_PUMPKIN.defaultBlockState());
+        SceneBlockInfo snow = b(Blocks.SNOW_BLOCK.defaultBlockState());
+        SceneBlockInfo pumpkin = b(Blocks.CARVED_PUMPKIN.defaultBlockState());
 
-        PhantasiaBlockInfo[][][] grid = new PhantasiaBlockInfo[1][3][1];
+        SceneBlockInfo[][][] grid = new SceneBlockInfo[1][3][1];
         grid[0][0][0] = snow;
         grid[0][1][0] = snow;
         grid[0][2][0] = pumpkin;
@@ -333,18 +333,18 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
                 List.of(shape(grid)), script, net.minecraft.world.entity.EntityType.SNOW_GOLEM, 40);
     }
 
-    private static PhantasiaBlockInfo b(BlockState state) {
-        return PhantasiaBlockInfo.fromBlockState(state);
+    private static SceneBlockInfo b(BlockState state) {
+        return SceneBlockInfo.fromBlockState(state);
     }
 
-    private static IPhantasiaMultiblockShape shape(PhantasiaBlockInfo[][][] grid) {
+    private static IPhantasiaMultiblockShape shape(SceneBlockInfo[][][] grid) {
         return new VanillaMultiblockShape(grid);
     }
 
-    private static PhantasiaBlockInfo[][][] beaconTierGrid(PhantasiaBlockInfo iron,
-                                                           PhantasiaBlockInfo beacon, int tier) {
+    private static SceneBlockInfo[][][] beaconTierGrid(SceneBlockInfo iron,
+                                                           SceneBlockInfo beacon, int tier) {
         int gs = 9, maxY = 5, centre = 4;
-        PhantasiaBlockInfo[][][] grid = new PhantasiaBlockInfo[gs][maxY][gs];
+        SceneBlockInfo[][][] grid = new SceneBlockInfo[gs][maxY][gs];
         for (int layer = 0; layer < tier; layer++) {
             int size = (tier - layer) * 2 + 1;
             int offset = (gs - size) / 2;
@@ -356,9 +356,9 @@ public final class VanillaMultiblockProvider implements IPhantasiaMultiblockProv
         return grid;
     }
 
-    private static IPhantasiaMultiblockShape sliceY(PhantasiaBlockInfo[][][] src, int y) {
+    private static IPhantasiaMultiblockShape sliceY(SceneBlockInfo[][][] src, int y) {
         int sx = src.length, sz = sx > 0 ? src[0][0].length : 0;
-        PhantasiaBlockInfo[][][] grid = new PhantasiaBlockInfo[sx][1][sz];
+        SceneBlockInfo[][][] grid = new SceneBlockInfo[sx][1][sz];
         for (int x = 0; x < sx; x++)
             for (int z = 0; z < sz; z++)
                 grid[x][0][z] = src[x][y][z];

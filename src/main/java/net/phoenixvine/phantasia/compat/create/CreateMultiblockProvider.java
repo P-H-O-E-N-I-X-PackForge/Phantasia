@@ -7,7 +7,7 @@ import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
 import net.phoenixvine.phantasia.compat.custom.PhantasiaCustomLayout;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,7 +49,7 @@ public class CreateMultiblockProvider implements IPhantasiaMultiblockProvider {
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         return Optional.empty();
     }
 
@@ -70,25 +70,25 @@ public class CreateMultiblockProvider implements IPhantasiaMultiblockProvider {
         return definitions.stream().filter(d -> d.getId().equals(rl)).findFirst();
     }
 
-    private static final PhantasiaBlockInfo AIR = PhantasiaBlockInfo.EMPTY;
+    private static final SceneBlockInfo AIR = SceneBlockInfo.EMPTY;
 
-    private static PhantasiaBlockInfo c(String spec) {
+    private static SceneBlockInfo c(String spec) {
         BlockState state = PhantasiaCustomLayout.parseBlockState("create:" + spec);
         if (state == null || state.isAir()) return AIR;
-        return PhantasiaBlockInfo.fromBlockState(state);
+        return SceneBlockInfo.fromBlockState(state);
     }
 
-    private static PhantasiaBlockInfo mc(String spec) {
+    private static SceneBlockInfo mc(String spec) {
         BlockState state = PhantasiaCustomLayout.parseBlockState("minecraft:" + spec);
         if (state == null || state.isAir()) return AIR;
-        return PhantasiaBlockInfo.fromBlockState(state);
+        return SceneBlockInfo.fromBlockState(state);
     }
 
-    private static PhantasiaBlockInfo[][][] layers(PhantasiaBlockInfo[][]... yLayers) {
+    private static SceneBlockInfo[][][] layers(SceneBlockInfo[][]... yLayers) {
         int sizeY = yLayers.length;
         int sizeX = yLayers[0].length;
         int sizeZ = yLayers[0][0].length;
-        PhantasiaBlockInfo[][][] out = new PhantasiaBlockInfo[sizeX][sizeY][sizeZ];
+        SceneBlockInfo[][][] out = new SceneBlockInfo[sizeX][sizeY][sizeZ];
         for (int y = 0; y < sizeY; y++)
             for (int x = 0; x < sizeX; x++)
                 for (int z = 0; z < sizeZ; z++)
@@ -136,15 +136,15 @@ public class CreateMultiblockProvider implements IPhantasiaMultiblockProvider {
         d.getSteps().addAll(List.of(s0, s1, s2, s3));
         return new CreateSceneDefinition("mechanical_mixer", "Mechanical Mixer", "create:mechanical_mixer",
                 () -> {
-                    PhantasiaBlockInfo BASIN = c("basin");
-                    PhantasiaBlockInfo MIXER = c("mechanical_mixer[facing=down]");
-                    PhantasiaBlockInfo SHAFT_Y = c("shaft[axis=y]");
-                    PhantasiaBlockInfo CASING = c("andesite_casing");
+                    SceneBlockInfo BASIN = c("basin");
+                    SceneBlockInfo MIXER = c("mechanical_mixer[facing=down]");
+                    SceneBlockInfo SHAFT_Y = c("shaft[axis=y]");
+                    SceneBlockInfo CASING = c("andesite_casing");
                     return layers(
-                            new PhantasiaBlockInfo[][] { { AIR }, { BASIN }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { MIXER }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { CASING }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { SHAFT_Y }, { AIR } });
+                            new SceneBlockInfo[][] { { AIR }, { BASIN }, { AIR } },
+                            new SceneBlockInfo[][] { { AIR }, { MIXER }, { AIR } },
+                            new SceneBlockInfo[][] { { AIR }, { CASING }, { AIR } },
+                            new SceneBlockInfo[][] { { AIR }, { SHAFT_Y }, { AIR } });
                 }, d);
     }
 
@@ -164,15 +164,15 @@ public class CreateMultiblockProvider implements IPhantasiaMultiblockProvider {
         d.getSteps().addAll(List.of(s0, s1, s2));
         return new CreateSceneDefinition("mechanical_press", "Mechanical Press", "create:mechanical_press",
                 () -> {
-                    PhantasiaBlockInfo DEPOT = c("depot");
-                    PhantasiaBlockInfo PRESS = c("mechanical_press[facing=down]");
-                    PhantasiaBlockInfo SHAFT_Y = c("shaft[axis=y]");
-                    PhantasiaBlockInfo CASING = c("andesite_casing");
+                    SceneBlockInfo DEPOT = c("depot");
+                    SceneBlockInfo PRESS = c("mechanical_press[facing=down]");
+                    SceneBlockInfo SHAFT_Y = c("shaft[axis=y]");
+                    SceneBlockInfo CASING = c("andesite_casing");
                     return layers(
-                            new PhantasiaBlockInfo[][] { { AIR }, { DEPOT }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { PRESS }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { CASING }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { SHAFT_Y }, { AIR } });
+                            new SceneBlockInfo[][] { { AIR }, { DEPOT }, { AIR } },
+                            new SceneBlockInfo[][] { { AIR }, { PRESS }, { AIR } },
+                            new SceneBlockInfo[][] { { AIR }, { CASING }, { AIR } },
+                            new SceneBlockInfo[][] { { AIR }, { SHAFT_Y }, { AIR } });
                 }, d);
     }
 
@@ -192,14 +192,14 @@ public class CreateMultiblockProvider implements IPhantasiaMultiblockProvider {
         d.getSteps().addAll(List.of(s0, s1, s2));
         return new CreateSceneDefinition("millstone", "Millstone", "create:millstone",
                 () -> {
-                    PhantasiaBlockInfo MILLSTONE = c("millstone");
-                    PhantasiaBlockInfo SHAFT_Y = c("shaft[axis=y]");
-                    PhantasiaBlockInfo COGWHEEL = c("large_cogwheel[axis=x]");
-                    PhantasiaBlockInfo SHAFT_X = c("shaft[axis=x]");
+                    SceneBlockInfo MILLSTONE = c("millstone");
+                    SceneBlockInfo SHAFT_Y = c("shaft[axis=y]");
+                    SceneBlockInfo COGWHEEL = c("large_cogwheel[axis=x]");
+                    SceneBlockInfo SHAFT_X = c("shaft[axis=x]");
                     return layers(
-                            new PhantasiaBlockInfo[][] { { AIR }, { MILLSTONE }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { SHAFT_X }, { SHAFT_Y }, { SHAFT_X } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { COGWHEEL }, { AIR } });
+                            new SceneBlockInfo[][] { { AIR }, { MILLSTONE }, { AIR } },
+                            new SceneBlockInfo[][] { { SHAFT_X }, { SHAFT_Y }, { SHAFT_X } },
+                            new SceneBlockInfo[][] { { AIR }, { COGWHEEL }, { AIR } });
                 }, d);
     }
 
@@ -220,12 +220,12 @@ public class CreateMultiblockProvider implements IPhantasiaMultiblockProvider {
         d.getSteps().addAll(List.of(s0, s1, s2));
         return new CreateSceneDefinition("crushing_wheels", "Crushing Wheels", "create:crushing_wheel",
                 () -> {
-                    PhantasiaBlockInfo WHEEL = c("crushing_wheel[axis=y]");
-                    PhantasiaBlockInfo SHAFT_X = c("shaft[axis=x]");
-                    PhantasiaBlockInfo DEPOT = c("depot");
+                    SceneBlockInfo WHEEL = c("crushing_wheel[axis=y]");
+                    SceneBlockInfo SHAFT_X = c("shaft[axis=x]");
+                    SceneBlockInfo DEPOT = c("depot");
                     return layers(
-                            new PhantasiaBlockInfo[][] { { AIR }, { DEPOT }, { DEPOT }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { SHAFT_X }, { WHEEL }, { WHEEL }, { AIR } });
+                            new SceneBlockInfo[][] { { AIR }, { DEPOT }, { DEPOT }, { AIR } },
+                            new SceneBlockInfo[][] { { SHAFT_X }, { WHEEL }, { WHEEL }, { AIR } });
                 }, d);
     }
 
@@ -247,13 +247,13 @@ public class CreateMultiblockProvider implements IPhantasiaMultiblockProvider {
         d.getSteps().addAll(List.of(s0, s1, s2, s3));
         return new CreateSceneDefinition("fan_washing", "Fan: Bulk Washing", "create:encased_fan",
                 () -> {
-                    PhantasiaBlockInfo FAN = c("encased_fan[facing=east]");
-                    PhantasiaBlockInfo WATER = mc("water[level=0]");
-                    PhantasiaBlockInfo DEPOT = c("depot");
-                    PhantasiaBlockInfo SHAFT_Y = c("shaft[axis=y]");
+                    SceneBlockInfo FAN = c("encased_fan[facing=east]");
+                    SceneBlockInfo WATER = mc("water[level=0]");
+                    SceneBlockInfo DEPOT = c("depot");
+                    SceneBlockInfo SHAFT_Y = c("shaft[axis=y]");
                     return layers(
-                            new PhantasiaBlockInfo[][] { { FAN }, { WATER }, { DEPOT } },
-                            new PhantasiaBlockInfo[][] { { SHAFT_Y }, { AIR }, { AIR } });
+                            new SceneBlockInfo[][] { { FAN }, { WATER }, { DEPOT } },
+                            new SceneBlockInfo[][] { { SHAFT_Y }, { AIR }, { AIR } });
                 }, d);
     }
 
@@ -273,15 +273,15 @@ public class CreateMultiblockProvider implements IPhantasiaMultiblockProvider {
         d.getSteps().addAll(List.of(s0, s1, s2));
         return new CreateSceneDefinition("fan_smelting", "Fan: Bulk Smelting", "create:encased_fan",
                 () -> {
-                    PhantasiaBlockInfo FAN = c("encased_fan[facing=east]");
-                    PhantasiaBlockInfo FIRE = mc("fire");
-                    PhantasiaBlockInfo DEPOT = c("depot");
-                    PhantasiaBlockInfo SHAFT_Y = c("shaft[axis=y]");
-                    PhantasiaBlockInfo STONE = mc("stone");
+                    SceneBlockInfo FAN = c("encased_fan[facing=east]");
+                    SceneBlockInfo FIRE = mc("fire");
+                    SceneBlockInfo DEPOT = c("depot");
+                    SceneBlockInfo SHAFT_Y = c("shaft[axis=y]");
+                    SceneBlockInfo STONE = mc("stone");
                     return layers(
-                            new PhantasiaBlockInfo[][] { { AIR }, { STONE }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { FAN }, { FIRE }, { DEPOT } },
-                            new PhantasiaBlockInfo[][] { { SHAFT_Y }, { AIR }, { AIR } });
+                            new SceneBlockInfo[][] { { AIR }, { STONE }, { AIR } },
+                            new SceneBlockInfo[][] { { FAN }, { FIRE }, { DEPOT } },
+                            new SceneBlockInfo[][] { { SHAFT_Y }, { AIR }, { AIR } });
                 }, d);
     }
 
@@ -303,15 +303,15 @@ public class CreateMultiblockProvider implements IPhantasiaMultiblockProvider {
         d.getSteps().addAll(List.of(s0, s1, s2, s3));
         return new CreateSceneDefinition("blaze_burner", "Blaze Burner Setup", "create:blaze_burner",
                 () -> {
-                    PhantasiaBlockInfo BURNER = c("blaze_burner");
-                    PhantasiaBlockInfo BASIN = c("basin");
-                    PhantasiaBlockInfo MIXER = c("mechanical_mixer[facing=down]");
-                    PhantasiaBlockInfo SHAFT_Y = c("shaft[axis=y]");
+                    SceneBlockInfo BURNER = c("blaze_burner");
+                    SceneBlockInfo BASIN = c("basin");
+                    SceneBlockInfo MIXER = c("mechanical_mixer[facing=down]");
+                    SceneBlockInfo SHAFT_Y = c("shaft[axis=y]");
                     return layers(
-                            new PhantasiaBlockInfo[][] { { AIR }, { BURNER }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { BASIN }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { MIXER }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { SHAFT_Y }, { AIR } });
+                            new SceneBlockInfo[][] { { AIR }, { BURNER }, { AIR } },
+                            new SceneBlockInfo[][] { { AIR }, { BASIN }, { AIR } },
+                            new SceneBlockInfo[][] { { AIR }, { MIXER }, { AIR } },
+                            new SceneBlockInfo[][] { { AIR }, { SHAFT_Y }, { AIR } });
                 }, d);
     }
 
@@ -339,17 +339,17 @@ public class CreateMultiblockProvider implements IPhantasiaMultiblockProvider {
         d.getSteps().addAll(List.of(s0, s1, s2, s3));
         return new CreateSceneDefinition("steam_engine", "Steam Engine", "create:steam_engine",
                 () -> {
-                    PhantasiaBlockInfo ENGINE = c("steam_engine");
-                    PhantasiaBlockInfo BOILER = c("boiler");
-                    PhantasiaBlockInfo TANK = c("fluid_tank");
-                    PhantasiaBlockInfo SHAFT_Y = c("shaft[axis=y]");
-                    PhantasiaBlockInfo SHAFT_X = c("shaft[axis=x]");
-                    PhantasiaBlockInfo FLYWHEEL = c("flywheel");
-                    PhantasiaBlockInfo PIPE = c("fluid_pipe");
+                    SceneBlockInfo ENGINE = c("steam_engine");
+                    SceneBlockInfo BOILER = c("boiler");
+                    SceneBlockInfo TANK = c("fluid_tank");
+                    SceneBlockInfo SHAFT_Y = c("shaft[axis=y]");
+                    SceneBlockInfo SHAFT_X = c("shaft[axis=x]");
+                    SceneBlockInfo FLYWHEEL = c("flywheel");
+                    SceneBlockInfo PIPE = c("fluid_pipe");
                     return layers(
-                            new PhantasiaBlockInfo[][] { { TANK }, { PIPE }, { BOILER }, { ENGINE }, { FLYWHEEL } },
-                            new PhantasiaBlockInfo[][] { { TANK }, { PIPE }, { BOILER }, { SHAFT_X }, { AIR } },
-                            new PhantasiaBlockInfo[][] { { AIR }, { AIR }, { AIR }, { SHAFT_X }, { AIR } });
+                            new SceneBlockInfo[][] { { TANK }, { PIPE }, { BOILER }, { ENGINE }, { FLYWHEEL } },
+                            new SceneBlockInfo[][] { { TANK }, { PIPE }, { BOILER }, { SHAFT_X }, { AIR } },
+                            new SceneBlockInfo[][] { { AIR }, { AIR }, { AIR }, { SHAFT_X }, { AIR } });
                 }, d);
     }
 }

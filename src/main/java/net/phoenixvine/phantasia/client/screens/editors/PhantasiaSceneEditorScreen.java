@@ -10,11 +10,11 @@ import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.phoenixvine.phantasia.client.PhantasiaText;
-import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.client.camera.LerpType;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.CameraView;
+import net.phoenixvine.wiki.client.scene.camera.LerpType;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 import net.phoenixvine.phantasia.client.screens.PhantasiaScreen;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaScenePattern;
 import net.phoenixvine.phantasia.common.data.scene.PhantasiaSceneData;
@@ -50,11 +50,11 @@ public class PhantasiaSceneEditorScreen extends PhantasiaScreen {
     boolean dirty = false;
     int selectedStep = 0;
 
-    PhantasiaWorldRenderer renderer;
-    PhantasiaTrackedDummyWorld editorLevel;
+    SceneWorldRenderer renderer;
+    SceneTrackedDummyWorld editorLevel;
     PhantasiaScenePattern scenePattern;
 
-    PhantasiaCamera camera;
+    SceneCamera camera;
 
     private boolean showCameraPanel = false;
 
@@ -142,7 +142,7 @@ public class PhantasiaSceneEditorScreen extends PhantasiaScreen {
     @Override
     protected void init() {
         super.init();
-        net.phoenixvine.phantasia.client.render.PhantasiaParticleEngine.init();
+        net.phoenixvine.wiki.client.scene.SceneParticleEngine.init();
         if (renderer == null) rebuildWorld();
         buildInputWidgets();
         populateInputsFromStep();
@@ -154,7 +154,7 @@ public class PhantasiaSceneEditorScreen extends PhantasiaScreen {
             renderer = null;
         }
 
-        editorLevel = new PhantasiaTrackedDummyWorld();
+        editorLevel = new SceneTrackedDummyWorld();
         editorLevel.clearSceneEntities();
         scenePattern = PhantasiaScenePattern.build(data, editorLevel);
 
@@ -185,7 +185,7 @@ public class PhantasiaSceneEditorScreen extends PhantasiaScreen {
 
     private void initCamera() {
         if (scenePattern == null || scenePattern.placements.isEmpty()) {
-            camera = new PhantasiaCamera(-135f, -30f, 30f, 0f, 5f, 0f);
+            camera = new SceneCamera(-135f, -30f, 30f, 0f, 5f, 0f);
             return;
         }
 
@@ -205,7 +205,7 @@ public class PhantasiaSceneEditorScreen extends PhantasiaScreen {
         }
         float dist = 20f + Math.max(spanX, spanZ) * 1.5f;
 
-        camera = new PhantasiaCamera(-135f, -30f, dist, midX, midY, midZ);
+        camera = new SceneCamera(-135f, -30f, dist, midX, midY, midZ);
         camera.setFloorY(scenePattern.minY + 0.5f);
     }
 
@@ -438,7 +438,7 @@ public class PhantasiaSceneEditorScreen extends PhantasiaScreen {
             int sceneX = showPlacementsPanel ? PLACEMENTS_PANEL_W : 0;
             int sceneW = this.width - sceneX;
             int sceneH = this.height - TOP_BAR_H - BOTTOM_H;
-            net.phoenixvine.phantasia.client.camera.CameraView view = camera.getView(partial);
+            net.phoenixvine.wiki.client.scene.camera.CameraView view = camera.getView(partial);
             renderer.render(view, sceneX, TOP_BAR_H, sceneW, sceneH);
         }
     }
@@ -477,7 +477,7 @@ public class PhantasiaSceneEditorScreen extends PhantasiaScreen {
                             net.minecraft.nbt.CompoundTag nbt = be.saveWithoutMetadata(be.getLevel().registryAccess());
                             net.minecraft.world.level.block.state.BlockState currentState = editorLevel
                                     .getBlockState(worldPos);
-                            editorLevel.renderedBlocks.put(worldPos, net.phoenixvine.phantasia.utils.PhantasiaBlockInfo
+                            editorLevel.renderedBlocks.put(worldPos, net.phoenixvine.wiki.scene.SceneBlockInfo
                                     .fromBlockStateAndNbt(currentState, nbt));
                             editorLevel.blockEntities.put(worldPos, be);
                             rebakePos.add(worldPos);
@@ -863,7 +863,7 @@ public class PhantasiaSceneEditorScreen extends PhantasiaScreen {
         Vector3f rgt = new Vector3f(fwd).cross(new Vector3f(0, 1, 0)).normalize();
         Vector3f upv = new Vector3f(rgt).cross(fwd).normalize();
         float fov = this.height /
-                (2f * (float) Math.tan(Math.toRadians(net.phoenixvine.phantasia.client.camera.PhantasiaCamera.FOV)));
+                (2f * (float) Math.tan(Math.toRadians(net.phoenixvine.wiki.client.scene.camera.SceneCamera.FOV)));
         int sceneBottom = this.height - BOTTOM_H;
 
         if (selectedPlacement < 0 || selectedPlacement >= scenePattern.placements.size()) {
@@ -2404,7 +2404,7 @@ public class PhantasiaSceneEditorScreen extends PhantasiaScreen {
             renderer.close();
             renderer = null;
         }
-        net.phoenixvine.phantasia.client.render.PhantasiaParticleEngine.destroy();
+        net.phoenixvine.wiki.client.scene.SceneParticleEngine.destroy();
         Minecraft.getInstance().setScreen(parent);
     }
 

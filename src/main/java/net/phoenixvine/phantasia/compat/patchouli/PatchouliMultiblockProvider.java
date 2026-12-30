@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import vazkii.patchouli.api.IMultiblock;
 import vazkii.patchouli.common.multiblock.MultiblockRegistry;
@@ -47,7 +47,7 @@ public class PatchouliMultiblockProvider implements IPhantasiaMultiblockProvider
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         return Optional.empty();
     }
 
@@ -116,23 +116,23 @@ public class PatchouliMultiblockProvider implements IPhantasiaMultiblockProvider
 
         private final class Shape implements IPhantasiaMultiblockShape {
 
-            private PhantasiaBlockInfo[][][] cached;
+            private SceneBlockInfo[][][] cached;
 
             @Override
-            public PhantasiaBlockInfo[][][] getBlocks() {
+            public SceneBlockInfo[][][] getBlocks() {
                 if (cached != null) return cached;
-                PhantasiaBlockInfo[][][] built = build();
+                SceneBlockInfo[][][] built = build();
                 if (built != null) cached = built;
                 return built != null ? built : empty();
             }
 
-            private PhantasiaBlockInfo[][][] empty() {
-                PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[1][1][1];
-                g[0][0][0] = PhantasiaBlockInfo.EMPTY;
+            private SceneBlockInfo[][][] empty() {
+                SceneBlockInfo[][][] g = new SceneBlockInfo[1][1][1];
+                g[0][0][0] = SceneBlockInfo.EMPTY;
                 return g;
             }
 
-            private PhantasiaBlockInfo[][][] build() {
+            private SceneBlockInfo[][][] build() {
                 var level = Minecraft.getInstance().level;
                 if (level == null) return null;
                 try {
@@ -154,12 +154,12 @@ public class PatchouliMultiblockProvider implements IPhantasiaMultiblockProvider
                         maxY = Math.max(maxY, p.getY());
                         maxZ = Math.max(maxZ, p.getZ());
                     }
-                    PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[maxX - minX + 1][maxY - minY + 1][maxZ - minZ +
+                    SceneBlockInfo[][][] g = new SceneBlockInfo[maxX - minX + 1][maxY - minY + 1][maxZ - minZ +
                             1];
-                    for (var plane : g) for (var row : plane) Arrays.fill(row, PhantasiaBlockInfo.EMPTY);
+                    for (var plane : g) for (var row : plane) Arrays.fill(row, SceneBlockInfo.EMPTY);
                     for (var e : states.entrySet()) {
                         BlockPos p = e.getKey();
-                        g[p.getX() - minX][p.getY() - minY][p.getZ() - minZ] = PhantasiaBlockInfo
+                        g[p.getX() - minX][p.getY() - minY][p.getZ() - minZ] = SceneBlockInfo
                                 .fromBlockState(e.getValue());
                     }
                     return g;

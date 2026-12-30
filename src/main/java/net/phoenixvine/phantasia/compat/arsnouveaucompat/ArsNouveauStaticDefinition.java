@@ -4,11 +4,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.List;
 import java.util.Map;
@@ -21,26 +21,26 @@ public class ArsNouveauStaticDefinition implements IPhantasiaMultiblockDefinitio
     @FunctionalInterface
     public interface SceneTickHandler {
 
-        void tick(PhantasiaTrackedDummyWorld level, Map<BlockPos, BlockPos> localToWorld, int sceneTick);
+        void tick(SceneTrackedDummyWorld level, Map<BlockPos, BlockPos> localToWorld, int sceneTick);
     }
 
     @FunctionalInterface
     public interface ShapeLoadHandler {
 
-        void onLoaded(PhantasiaTrackedDummyWorld level, Map<BlockPos, BlockPos> localToWorld);
+        void onLoaded(SceneTrackedDummyWorld level, Map<BlockPos, BlockPos> localToWorld);
     }
 
     @FunctionalInterface
     public interface ScriptAwareShapeLoadHandler {
 
-        void onLoaded(PhantasiaTrackedDummyWorld level, Map<BlockPos, BlockPos> localToWorld,
+        void onLoaded(SceneTrackedDummyWorld level, Map<BlockPos, BlockPos> localToWorld,
                       @javax.annotation.Nullable net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData script);
     }
 
     private final ResourceLocation id;
     private final String displayName;
     private final Supplier<ItemStack> iconSupplier;
-    private final Supplier<PhantasiaBlockInfo[][][]> layoutSupplier;
+    private final Supplier<SceneBlockInfo[][][]> layoutSupplier;
     private final Supplier<PhantasiaScriptData> scriptSupplier;
     @Nullable
     private final SceneTickHandler sceneTickHandler;
@@ -52,12 +52,12 @@ public class ArsNouveauStaticDefinition implements IPhantasiaMultiblockDefinitio
     private final List<IPhantasiaMultiblockShape> shapes;
 
     private ItemStack cachedIcon = null;
-    private PhantasiaBlockInfo[][][] cachedLayout = null;
+    private SceneBlockInfo[][][] cachedLayout = null;
 
     public ArsNouveauStaticDefinition(ResourceLocation id,
                                       String displayName,
                                       Supplier<ItemStack> iconSupplier,
-                                      Supplier<PhantasiaBlockInfo[][][]> layoutSupplier,
+                                      Supplier<SceneBlockInfo[][][]> layoutSupplier,
                                       Supplier<PhantasiaScriptData> scriptSupplier) {
         this(id, displayName, iconSupplier, layoutSupplier, scriptSupplier, null);
     }
@@ -65,7 +65,7 @@ public class ArsNouveauStaticDefinition implements IPhantasiaMultiblockDefinitio
     public ArsNouveauStaticDefinition(ResourceLocation id,
                                       String displayName,
                                       Supplier<ItemStack> iconSupplier,
-                                      Supplier<PhantasiaBlockInfo[][][]> layoutSupplier,
+                                      Supplier<SceneBlockInfo[][][]> layoutSupplier,
                                       Supplier<PhantasiaScriptData> scriptSupplier,
                                       @Nullable SceneTickHandler sceneTickHandler) {
         this.id = id;
@@ -116,9 +116,9 @@ public class ArsNouveauStaticDefinition implements IPhantasiaMultiblockDefinitio
     }
 
     @Override
-    public void onShapeLoaded(PhantasiaTrackedDummyWorld level,
+    public void onShapeLoaded(SceneTrackedDummyWorld level,
                               BlockPos origin,
-                              Map<BlockPos, PhantasiaBlockInfo> blockMap,
+                              Map<BlockPos, SceneBlockInfo> blockMap,
                               Map<BlockPos, BlockPos> localToWorld,
                               @javax.annotation.Nullable net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData script) {
         for (BlockPos worldPos : localToWorld.values()) {
@@ -133,7 +133,7 @@ public class ArsNouveauStaticDefinition implements IPhantasiaMultiblockDefinitio
         }
     }
 
-    private PhantasiaBlockInfo[][][] getLayout() {
+    private SceneBlockInfo[][][] getLayout() {
         if (cachedLayout == null) cachedLayout = layoutSupplier.get();
         return cachedLayout;
     }
@@ -145,7 +145,7 @@ public class ArsNouveauStaticDefinition implements IPhantasiaMultiblockDefinitio
     }
 
     @Override
-    public void onSceneTick(PhantasiaTrackedDummyWorld level,
+    public void onSceneTick(SceneTrackedDummyWorld level,
                             Map<BlockPos, BlockPos> localToWorld,
                             int sceneTick) {
         if (sceneTickHandler != null) sceneTickHandler.tick(level, localToWorld, sceneTick);

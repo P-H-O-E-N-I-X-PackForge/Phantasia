@@ -6,7 +6,7 @@ import net.neoforged.fml.ModList;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -51,12 +51,12 @@ public class TFCMultiblockProvider implements IPhantasiaMultiblockProvider {
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         ResourceLocation rl = id.contains(":") ? ResourceLocation.parse(id) :
                 ResourceLocation.fromNamespaceAndPath("tfc", id);
         net.minecraft.world.level.block.Block b = BuiltInRegistries.BLOCK.get(rl);
         if (b == null || b == net.minecraft.world.level.block.Blocks.AIR) return Optional.empty();
-        return Optional.of(PhantasiaBlockInfo.fromBlockState(b.defaultBlockState()));
+        return Optional.of(SceneBlockInfo.fromBlockState(b.defaultBlockState()));
     }
 
     @Override
@@ -86,13 +86,13 @@ public class TFCMultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static TFCSceneDefinition makeBloomery() {
         TFCSceneShape shape = new TFCSceneShape(() -> {
-            PhantasiaBlockInfo bloomery = tfc("bloomery");
-            PhantasiaBlockInfo brick = tfc("rock/bricks/granite");
-            if (brick == PhantasiaBlockInfo.EMPTY) brick = tfc("rock/cobblestone/granite");
+            SceneBlockInfo bloomery = tfc("bloomery");
+            SceneBlockInfo brick = tfc("rock/bricks/granite");
+            if (brick == SceneBlockInfo.EMPTY) brick = tfc("rock/cobblestone/granite");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][4][3];
-            for (PhantasiaBlockInfo[][] sl : g)
-                for (PhantasiaBlockInfo[] row : sl) Arrays.fill(row, PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][4][3];
+            for (SceneBlockInfo[][] sl : g)
+                for (SceneBlockInfo[] row : sl) Arrays.fill(row, SceneBlockInfo.EMPTY);
 
             for (int x = 0; x < 3; x++) for (int z = 0; z < 3; z++) g[x][0][z] = brick;
             g[1][0][1] = bloomery;
@@ -135,14 +135,14 @@ public class TFCMultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static TFCSceneDefinition makeBlastFurnace() {
         TFCSceneShape shape = new TFCSceneShape(() -> {
-            PhantasiaBlockInfo blastFurnace = tfc("blast_furnace");
-            PhantasiaBlockInfo brick = tfc("rock/bricks/granite");
-            if (brick == PhantasiaBlockInfo.EMPTY) brick = tfc("rock/cobblestone/granite");
-            PhantasiaBlockInfo bellows = tfc("bellows");
+            SceneBlockInfo blastFurnace = tfc("blast_furnace");
+            SceneBlockInfo brick = tfc("rock/bricks/granite");
+            if (brick == SceneBlockInfo.EMPTY) brick = tfc("rock/cobblestone/granite");
+            SceneBlockInfo bellows = tfc("bellows");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][5][4];
-            for (PhantasiaBlockInfo[][] sl : g)
-                for (PhantasiaBlockInfo[] row : sl) Arrays.fill(row, PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][5][4];
+            for (SceneBlockInfo[][] sl : g)
+                for (SceneBlockInfo[] row : sl) Arrays.fill(row, SceneBlockInfo.EMPTY);
 
             for (int x = 0; x < 3; x++) for (int z = 0; z < 3; z++) g[x][0][z] = brick;
             g[1][0][1] = blastFurnace;
@@ -190,14 +190,14 @@ public class TFCMultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static TFCSceneDefinition makeCharcoalForge() {
         TFCSceneShape shape = new TFCSceneShape(() -> {
-            PhantasiaBlockInfo forge = tfc("charcoal_forge");
-            PhantasiaBlockInfo brick = tfc("rock/bricks/granite");
-            if (brick == PhantasiaBlockInfo.EMPTY) brick = tfc("rock/cobblestone/granite");
-            PhantasiaBlockInfo bellows = tfc("bellows");
+            SceneBlockInfo forge = tfc("charcoal_forge");
+            SceneBlockInfo brick = tfc("rock/bricks/granite");
+            if (brick == SceneBlockInfo.EMPTY) brick = tfc("rock/cobblestone/granite");
+            SceneBlockInfo bellows = tfc("bellows");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][2][3];
-            for (PhantasiaBlockInfo[][] sl : g)
-                for (PhantasiaBlockInfo[] row : sl) Arrays.fill(row, PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][2][3];
+            for (SceneBlockInfo[][] sl : g)
+                for (SceneBlockInfo[] row : sl) Arrays.fill(row, SceneBlockInfo.EMPTY);
 
             g[0][0][1] = brick;
             g[1][0][1] = forge;
@@ -238,16 +238,16 @@ public class TFCMultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static TFCSceneDefinition makePitKiln() {
         TFCSceneShape shape = new TFCSceneShape(() -> {
-            PhantasiaBlockInfo pitKiln = tfc("pit_kiln");
-            PhantasiaBlockInfo dirt = PhantasiaBlockInfo.fromBlockState(
+            SceneBlockInfo pitKiln = tfc("pit_kiln");
+            SceneBlockInfo dirt = SceneBlockInfo.fromBlockState(
                     net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState());
-            PhantasiaBlockInfo log = tfc("log_pile");
-            if (log == PhantasiaBlockInfo.EMPTY) log = PhantasiaBlockInfo.fromBlockState(
+            SceneBlockInfo log = tfc("log_pile");
+            if (log == SceneBlockInfo.EMPTY) log = SceneBlockInfo.fromBlockState(
                     net.minecraft.world.level.block.Blocks.OAK_LOG.defaultBlockState());
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][4][3];
-            for (PhantasiaBlockInfo[][] sl : g)
-                for (PhantasiaBlockInfo[] row : sl) Arrays.fill(row, PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][4][3];
+            for (SceneBlockInfo[][] sl : g)
+                for (SceneBlockInfo[] row : sl) Arrays.fill(row, SceneBlockInfo.EMPTY);
 
             for (int y = 0; y <= 1; y++) {
                 for (int x = 0; x < 3; x++) {

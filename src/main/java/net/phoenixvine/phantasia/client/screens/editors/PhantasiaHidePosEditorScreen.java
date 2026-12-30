@@ -11,10 +11,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.CameraView;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 
 import org.joml.Vector3f;
 import org.lwjgl.glfw.GLFW;
@@ -41,7 +41,7 @@ public class PhantasiaHidePosEditorScreen extends Screen {
 
     private final PhantasiaHidePosContext ctx;
 
-    private PhantasiaCamera camera;
+    private SceneCamera camera;
     private boolean isPanning = false;
     private static final float CAM_ORBIT = 0.4f;
     private static final float CAM_PAN = 0.02f;
@@ -76,11 +76,11 @@ public class PhantasiaHidePosEditorScreen extends Screen {
         ctx.previewVisibility();
 
         if (camera == null && ctx.getParentCamera() != null) {
-            PhantasiaCamera pc = ctx.getParentCamera();
-            camera = new PhantasiaCamera(pc.getYaw(), pc.getPitch(), pc.getZoom(),
+            SceneCamera pc = ctx.getParentCamera();
+            camera = new SceneCamera(pc.getYaw(), pc.getPitch(), pc.getZoom(),
                     pc.getTargetX(), pc.getTargetY(), pc.getTargetZ());
         } else if (camera == null) {
-            camera = new PhantasiaCamera(-135f, -30f, 30f, 0f, 5f, 0f);
+            camera = new SceneCamera(-135f, -30f, 30f, 0f, 5f, 0f);
         }
 
         int addY = this.height - BOTTOM_H + 10;
@@ -109,7 +109,7 @@ public class PhantasiaHidePosEditorScreen extends Screen {
         int viewW = viewportW();
         int viewH = this.height - TOP_BAR_H;
 
-        PhantasiaWorldRenderer rend = ctx.getRenderer();
+        SceneWorldRenderer rend = ctx.getRenderer();
         if (rend != null && camera != null) {
 
             int vmx = (mx < viewW) ? mx : -1;
@@ -294,7 +294,7 @@ public class PhantasiaHidePosEditorScreen extends Screen {
             int[] local = worldToLocal(hoveredViewportPos);
             String blockName = "";
             try {
-                PhantasiaTrackedDummyWorld lvl = ctx.getEditorLevel();
+                SceneTrackedDummyWorld lvl = ctx.getEditorLevel();
                 BlockState bs = lvl != null ? lvl.getBlockState(hoveredViewportPos) : null;
                 if (bs != null && !bs.isAir()) blockName = bs.getBlock().getName().getString();
             } catch (Exception ignored) {}
@@ -331,7 +331,7 @@ public class PhantasiaHidePosEditorScreen extends Screen {
         try {
             BlockPos world = ctx.localToWorld(localXYZ);
             if (world == null) return null;
-            PhantasiaTrackedDummyWorld lvl = ctx.getEditorLevel();
+            SceneTrackedDummyWorld lvl = ctx.getEditorLevel();
             if (lvl == null) return null;
             BlockState state = lvl.getBlockState(world);
             if (state == null || state.isAir()) return null;

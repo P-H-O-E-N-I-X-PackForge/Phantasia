@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.guides.PhantasiaGuideData;
 import net.phoenixvine.phantasia.common.data.guides.PhantasiaGuideRegistry;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaScenePattern;
@@ -16,7 +16,7 @@ import net.phoenixvine.phantasia.common.data.scene.PhantasiaSceneData;
 import net.phoenixvine.phantasia.common.data.scene.PhantasiaScenes;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScript;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScripts;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -54,7 +54,7 @@ public class PhantasiaWebExport {
                     Files.createDirectories(scenesDir.resolve(safeId).getParent());
                     Files.writeString(scenesDir.resolve(safeId + ".json"), scene.toJson());
 
-                    PhantasiaTrackedDummyWorld tempWorld = new PhantasiaTrackedDummyWorld();
+                    SceneTrackedDummyWorld tempWorld = new SceneTrackedDummyWorld();
                     PhantasiaScenePattern pattern = PhantasiaScenePattern.build(scene, tempWorld);
 
                     if (pattern != null) {
@@ -117,7 +117,7 @@ public class PhantasiaWebExport {
                     if (defOpt.isPresent()) {
                         var shapes = defOpt.get().getMatchingShapes();
                         if (shapes != null && !shapes.isEmpty()) {
-                            PhantasiaBlockInfo[][][] raw = shapes.get(0).getBlocks();
+                            SceneBlockInfo[][][] raw = shapes.get(0).getBlocks();
                             JsonArray patternBlocks = serializeRawPattern(raw, seenBlockIds);
                             blockCount += patternBlocks.size();
                             Path patFile = scriptPatsDir.resolve(safeId + ".json");
@@ -239,9 +239,9 @@ public class PhantasiaWebExport {
     private static JsonArray serializeBlockMap(PhantasiaScenePattern pattern, Set<String> seenBlockIds) {
         JsonArray blocks = new JsonArray();
 
-        for (Map.Entry<BlockPos, PhantasiaBlockInfo> e : pattern.mergedBlockMap.entrySet()) {
+        for (Map.Entry<BlockPos, SceneBlockInfo> e : pattern.mergedBlockMap.entrySet()) {
             BlockPos pos = e.getKey();
-            PhantasiaBlockInfo info = e.getValue();
+            SceneBlockInfo info = e.getValue();
             BlockState state = info.getBlockState();
             if (state == null || state.isAir()) continue;
 
@@ -283,14 +283,14 @@ public class PhantasiaWebExport {
         return blocks;
     }
 
-    private static JsonArray serializeRawPattern(PhantasiaBlockInfo[][][] raw, Set<String> seenBlockIds) {
+    private static JsonArray serializeRawPattern(SceneBlockInfo[][][] raw, Set<String> seenBlockIds) {
         JsonArray blocks = new JsonArray();
         for (int x = 0; x < raw.length; x++) {
             if (raw[x] == null) continue;
             for (int y = 0; y < raw[x].length; y++) {
                 if (raw[x][y] == null) continue;
                 for (int z = 0; z < raw[x][y].length; z++) {
-                    PhantasiaBlockInfo info = raw[x][y][z];
+                    SceneBlockInfo info = raw[x][y][z];
                     if (info == null) continue;
                     BlockState state = info.getBlockState();
                     if (state == null || state.isAir()) continue;

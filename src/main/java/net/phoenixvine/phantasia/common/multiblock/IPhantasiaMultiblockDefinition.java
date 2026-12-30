@@ -3,11 +3,11 @@ package net.phoenixvine.phantasia.common.multiblock;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaLoadedPattern;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.data.variant.PhantasiaVariantGroup;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.Collections;
 import java.util.List;
@@ -28,29 +28,29 @@ public interface IPhantasiaMultiblockDefinition {
 
     ItemStack getIcon();
 
-    default void onShapeLoaded(PhantasiaTrackedDummyWorld level, BlockPos origin,
-                               Map<BlockPos, PhantasiaBlockInfo> blockMap,
+    default void onShapeLoaded(SceneTrackedDummyWorld level, BlockPos origin,
+                               Map<BlockPos, SceneBlockInfo> blockMap,
                                Map<BlockPos, BlockPos> localToWorld,
                                @javax.annotation.Nullable net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData script) {
         onShapeLoaded(level, origin, blockMap, localToWorld);
     }
 
-    default void onShapeLoaded(PhantasiaTrackedDummyWorld level, BlockPos origin,
-                               Map<BlockPos, PhantasiaBlockInfo> blockMap,
+    default void onShapeLoaded(SceneTrackedDummyWorld level, BlockPos origin,
+                               Map<BlockPos, SceneBlockInfo> blockMap,
                                Map<BlockPos, BlockPos> localToWorld) {}
 
-    default void setMachineWorking(PhantasiaTrackedDummyWorld level, boolean working) {}
+    default void setMachineWorking(SceneTrackedDummyWorld level, boolean working) {}
 
-    default void applyWorkingState(PhantasiaTrackedDummyWorld level,
+    default void applyWorkingState(SceneTrackedDummyWorld level,
                                    Set<BlockPos> positions,
-                                   Map<BlockPos, PhantasiaBlockInfo> blockMap,
+                                   Map<BlockPos, SceneBlockInfo> blockMap,
                                    boolean working) {}
 
-    default void onSceneTick(PhantasiaTrackedDummyWorld level,
+    default void onSceneTick(SceneTrackedDummyWorld level,
                              Map<BlockPos, BlockPos> localToWorld,
                              int sceneTick) {}
 
-    default boolean shouldHoldStep(PhantasiaTrackedDummyWorld level,
+    default boolean shouldHoldStep(SceneTrackedDummyWorld level,
                                    Map<BlockPos, BlockPos> localToWorld,
                                    String holdId,
                                    int sceneTick) {

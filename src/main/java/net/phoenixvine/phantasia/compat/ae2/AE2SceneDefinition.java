@@ -12,11 +12,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Property;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.Collection;
 import java.util.List;
@@ -80,9 +80,9 @@ public class AE2SceneDefinition implements IPhantasiaMultiblockDefinition {
     }
 
     @Override
-    public void applyWorkingState(PhantasiaTrackedDummyWorld level,
+    public void applyWorkingState(SceneTrackedDummyWorld level,
                                   Set<BlockPos> positions,
-                                  Map<BlockPos, PhantasiaBlockInfo> blockMap,
+                                  Map<BlockPos, SceneBlockInfo> blockMap,
                                   boolean working) {
         for (BlockPos pos : positions) {
             if (working) {
@@ -100,7 +100,7 @@ public class AE2SceneDefinition implements IPhantasiaMultiblockDefinition {
                     }
                 }
             } else {
-                PhantasiaBlockInfo original = blockMap.get(pos);
+                SceneBlockInfo original = blockMap.get(pos);
                 if (original == null || original.getBlockState().isAir()) continue;
                 BlockState current = level.getBlockState(pos);
                 if (current == original.getBlockState()) continue;
@@ -132,13 +132,13 @@ public class AE2SceneDefinition implements IPhantasiaMultiblockDefinition {
         return state;
     }
 
-    static PhantasiaBlockInfo ae2(String aeBlockId) {
+    static SceneBlockInfo ae2(String aeBlockId) {
         Block b = BuiltInRegistries.BLOCK.get(ResourceLocation.fromNamespaceAndPath("ae2", aeBlockId));
         if (b == null || b == Blocks.AIR) {
             net.phoenixvine.phantasia.Phantasia.LOGGER.warn("[Phantasia/AE2] Block not found: ae2:{}", aeBlockId);
-            return PhantasiaBlockInfo.EMPTY;
+            return SceneBlockInfo.EMPTY;
         }
-        return PhantasiaBlockInfo.fromBlockState(b.defaultBlockState());
+        return SceneBlockInfo.fromBlockState(b.defaultBlockState());
     }
 
     static PhantasiaScriptData script(String machineId) {

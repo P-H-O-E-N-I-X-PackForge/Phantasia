@@ -6,7 +6,7 @@ import net.neoforged.fml.ModList;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -55,12 +55,12 @@ public class AE2MultiblockProvider implements IPhantasiaMultiblockProvider {
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         ResourceLocation rl = id.contains(":") ? ResourceLocation.parse(id) :
                 ResourceLocation.fromNamespaceAndPath("ae2", id);
         net.minecraft.world.level.block.Block b = BuiltInRegistries.BLOCK.get(rl);
         if (b == null || b == net.minecraft.world.level.block.Blocks.AIR) return Optional.empty();
-        return Optional.of(PhantasiaBlockInfo.fromBlockState(b.defaultBlockState()));
+        return Optional.of(SceneBlockInfo.fromBlockState(b.defaultBlockState()));
     }
 
     @Override
@@ -86,17 +86,17 @@ public class AE2MultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AE2SceneDefinition makeQuantumNetworkBridge() {
         AE2SceneShape shape = new AE2SceneShape(() -> {
-            PhantasiaBlockInfo qr = ae2("quantum_ring");
-            PhantasiaBlockInfo ql = ae2("quantum_link");
+            SceneBlockInfo qr = ae2("quantum_ring");
+            SceneBlockInfo ql = ae2("quantum_link");
 
-            PhantasiaBlockInfo[][][] grid = new PhantasiaBlockInfo[3][3][5];
-            for (PhantasiaBlockInfo[][] xSlice : grid)
-                for (PhantasiaBlockInfo[] yRow : xSlice)
-                    Arrays.fill(yRow, PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] grid = new SceneBlockInfo[3][3][5];
+            for (SceneBlockInfo[][] xSlice : grid)
+                for (SceneBlockInfo[] yRow : xSlice)
+                    Arrays.fill(yRow, SceneBlockInfo.EMPTY);
 
             for (int x = 0; x < 3; x++) {
                 for (int y = 0; y < 3; y++) {
-                    PhantasiaBlockInfo block = (x == 1 && y == 1) ? ql : qr;
+                    SceneBlockInfo block = (x == 1 && y == 1) ? ql : qr;
                     grid[x][y][0] = block;
                     grid[x][y][4] = block;
                 }
@@ -130,13 +130,13 @@ public class AE2MultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AE2SceneDefinition makeCraftingCPU() {
         AE2SceneShape shape = new AE2SceneShape(() -> {
-            PhantasiaBlockInfo unit = ae2("crafting_unit");
-            PhantasiaBlockInfo s1k = ae2("1k_crafting_storage");
-            PhantasiaBlockInfo s4k = ae2("4k_crafting_storage");
-            PhantasiaBlockInfo acc = ae2("crafting_accelerator");
-            PhantasiaBlockInfo mon = ae2("crafting_monitor");
+            SceneBlockInfo unit = ae2("crafting_unit");
+            SceneBlockInfo s1k = ae2("1k_crafting_storage");
+            SceneBlockInfo s4k = ae2("4k_crafting_storage");
+            SceneBlockInfo acc = ae2("crafting_accelerator");
+            SceneBlockInfo mon = ae2("crafting_monitor");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][3][3];
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][3][3];
             for (int x = 0; x < 3; x++)
                 for (int y = 0; y < 3; y++)
                     for (int z = 0; z < 3; z++)
@@ -197,13 +197,13 @@ public class AE2MultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AE2SceneDefinition makeMEController() {
         AE2SceneShape shape = new AE2SceneShape(() -> {
-            PhantasiaBlockInfo ctrl = ae2("controller");
-            PhantasiaBlockInfo drv = ae2("drive");
+            SceneBlockInfo ctrl = ae2("controller");
+            SceneBlockInfo drv = ae2("drive");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][2][1];
-            for (PhantasiaBlockInfo[][] xSlice : g)
-                for (PhantasiaBlockInfo[] yRow : xSlice)
-                    Arrays.fill(yRow, PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][2][1];
+            for (SceneBlockInfo[][] xSlice : g)
+                for (SceneBlockInfo[] yRow : xSlice)
+                    Arrays.fill(yRow, SceneBlockInfo.EMPTY);
 
             g[0][0][0] = drv;
             g[1][0][0] = ctrl;
@@ -239,13 +239,13 @@ public class AE2MultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AE2SceneDefinition makeSpatialIO() {
         AE2SceneShape shape = new AE2SceneShape(() -> {
-            PhantasiaBlockInfo pylon = ae2("spatial_pylon");
-            PhantasiaBlockInfo port = ae2("spatial_io_port");
+            SceneBlockInfo pylon = ae2("spatial_pylon");
+            SceneBlockInfo port = ae2("spatial_io_port");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[5][3][3];
-            for (PhantasiaBlockInfo[][] xSlice : g)
-                for (PhantasiaBlockInfo[] yRow : xSlice)
-                    Arrays.fill(yRow, PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[5][3][3];
+            for (SceneBlockInfo[][] xSlice : g)
+                for (SceneBlockInfo[] yRow : xSlice)
+                    Arrays.fill(yRow, SceneBlockInfo.EMPTY);
 
             g[0][1][1] = port;
 
@@ -288,12 +288,12 @@ public class AE2MultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AE2SceneDefinition makePatternProvider() {
         AE2SceneShape shape = new AE2SceneShape(() -> {
-            PhantasiaBlockInfo pp = ae2("pattern_provider");
-            PhantasiaBlockInfo ma = ae2("molecular_assembler");
+            SceneBlockInfo pp = ae2("pattern_provider");
+            SceneBlockInfo ma = ae2("molecular_assembler");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][1][3];
-            for (PhantasiaBlockInfo[][] sl : g)
-                Arrays.fill(sl[0], PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][1][3];
+            for (SceneBlockInfo[][] sl : g)
+                Arrays.fill(sl[0], SceneBlockInfo.EMPTY);
 
             g[1][0][1] = pp;
             g[0][0][1] = ma;
@@ -329,13 +329,13 @@ public class AE2MultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AE2SceneDefinition makeMEInterface() {
         AE2SceneShape shape = new AE2SceneShape(() -> {
-            PhantasiaBlockInfo ctrl = ae2("controller");
-            PhantasiaBlockInfo iface = ae2("interface");
-            PhantasiaBlockInfo drive = ae2("drive");
+            SceneBlockInfo ctrl = ae2("controller");
+            SceneBlockInfo iface = ae2("interface");
+            SceneBlockInfo drive = ae2("drive");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][2][1];
-            for (PhantasiaBlockInfo[][] sl : g)
-                Arrays.fill(sl[0], PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][2][1];
+            for (SceneBlockInfo[][] sl : g)
+                Arrays.fill(sl[0], SceneBlockInfo.EMPTY);
 
             g[0][0][0] = ctrl;
             g[0][1][0] = drive;
@@ -371,13 +371,13 @@ public class AE2MultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AE2SceneDefinition makeMEDrive() {
         AE2SceneShape shape = new AE2SceneShape(() -> {
-            PhantasiaBlockInfo ctrl = ae2("controller");
-            PhantasiaBlockInfo drive = ae2("drive");
-            PhantasiaBlockInfo cell = ae2("dense_energy_cell");
+            SceneBlockInfo ctrl = ae2("controller");
+            SceneBlockInfo drive = ae2("drive");
+            SceneBlockInfo cell = ae2("dense_energy_cell");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][2][1];
-            for (PhantasiaBlockInfo[][] sl : g)
-                Arrays.fill(sl[0], PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][2][1];
+            for (SceneBlockInfo[][] sl : g)
+                Arrays.fill(sl[0], SceneBlockInfo.EMPTY);
 
             g[0][0][0] = ctrl;
             g[0][1][0] = ctrl;
@@ -413,15 +413,15 @@ public class AE2MultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AE2SceneDefinition makeCraftingSubnet() {
         AE2SceneShape shape = new AE2SceneShape(() -> {
-            PhantasiaBlockInfo ctrl = ae2("controller");
-            PhantasiaBlockInfo pp = ae2("pattern_provider");
-            PhantasiaBlockInfo ma = ae2("molecular_assembler");
-            PhantasiaBlockInfo iface = ae2("interface");
+            SceneBlockInfo ctrl = ae2("controller");
+            SceneBlockInfo pp = ae2("pattern_provider");
+            SceneBlockInfo ma = ae2("molecular_assembler");
+            SceneBlockInfo iface = ae2("interface");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][3][2];
-            for (PhantasiaBlockInfo[][] sl : g)
-                for (PhantasiaBlockInfo[] row : sl)
-                    Arrays.fill(row, PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][3][2];
+            for (SceneBlockInfo[][] sl : g)
+                for (SceneBlockInfo[] row : sl)
+                    Arrays.fill(row, SceneBlockInfo.EMPTY);
 
             g[1][2][0] = ctrl;
 

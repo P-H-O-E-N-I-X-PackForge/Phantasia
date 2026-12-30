@@ -8,11 +8,11 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BeaconBlockEntity;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.List;
 import java.util.Map;
@@ -102,20 +102,20 @@ public final class VanillaMultiblockDefinition implements IPhantasiaMultiblockDe
     }
 
     @Override
-    public void onShapeLoaded(PhantasiaTrackedDummyWorld level, BlockPos origin,
-                              Map<BlockPos, PhantasiaBlockInfo> blockMap,
+    public void onShapeLoaded(SceneTrackedDummyWorld level, BlockPos origin,
+                              Map<BlockPos, SceneBlockInfo> blockMap,
                               Map<BlockPos, BlockPos> localToWorld) {
         onShapeLoaded(level, origin, blockMap, localToWorld, null);
     }
 
     @Override
-    public void onShapeLoaded(PhantasiaTrackedDummyWorld level, BlockPos origin,
-                              Map<BlockPos, PhantasiaBlockInfo> blockMap,
+    public void onShapeLoaded(SceneTrackedDummyWorld level, BlockPos origin,
+                              Map<BlockPos, SceneBlockInfo> blockMap,
                               Map<BlockPos, BlockPos> localToWorld,
                               @Nullable PhantasiaScriptData script) {
         if (showBeam) {
             beaconWorldPos = null;
-            for (Map.Entry<BlockPos, PhantasiaBlockInfo> e : blockMap.entrySet()) {
+            for (Map.Entry<BlockPos, SceneBlockInfo> e : blockMap.entrySet()) {
                 if (e.getValue() != null && e.getValue().getBlockState().is(Blocks.BEACON)) {
                     beaconWorldPos = localToWorld.getOrDefault(e.getKey(), e.getKey());
                     break;
@@ -126,7 +126,7 @@ public final class VanillaMultiblockDefinition implements IPhantasiaMultiblockDe
 
         if (showConduit) {
             conduitWorldPos = null;
-            for (Map.Entry<BlockPos, PhantasiaBlockInfo> e : blockMap.entrySet()) {
+            for (Map.Entry<BlockPos, SceneBlockInfo> e : blockMap.entrySet()) {
                 if (e.getValue() != null && e.getValue().getBlockState().is(Blocks.CONDUIT)) {
                     conduitWorldPos = localToWorld.getOrDefault(e.getKey(), e.getKey());
                     break;
@@ -152,7 +152,7 @@ public final class VanillaMultiblockDefinition implements IPhantasiaMultiblockDe
             int maxY = Integer.MIN_VALUE;
             long sumX = 0, sumZ = 0;
             int count = 0;
-            for (Map.Entry<BlockPos, PhantasiaBlockInfo> e : blockMap.entrySet()) {
+            for (Map.Entry<BlockPos, SceneBlockInfo> e : blockMap.entrySet()) {
                 if (e.getValue() == null || e.getValue().getBlockState().isAir()) continue;
                 BlockPos wp = localToWorld.getOrDefault(e.getKey(), e.getKey());
                 maxY = Math.max(maxY, wp.getY());
@@ -167,12 +167,12 @@ public final class VanillaMultiblockDefinition implements IPhantasiaMultiblockDe
     }
 
     @Override
-    public void applyWorkingState(PhantasiaTrackedDummyWorld level,
+    public void applyWorkingState(SceneTrackedDummyWorld level,
                                   java.util.Set<net.minecraft.core.BlockPos> positions,
-                                  java.util.Map<net.minecraft.core.BlockPos, net.phoenixvine.phantasia.utils.PhantasiaBlockInfo> blockMap,
+                                  java.util.Map<net.minecraft.core.BlockPos, net.phoenixvine.wiki.scene.SceneBlockInfo> blockMap,
                                   boolean working) {
         if (showBeam && beaconWorldPos == null) {
-            for (java.util.Map.Entry<BlockPos, PhantasiaBlockInfo> e : blockMap.entrySet()) {
+            for (java.util.Map.Entry<BlockPos, SceneBlockInfo> e : blockMap.entrySet()) {
                 if (e.getValue() != null && e.getValue().getBlockState().is(Blocks.BEACON)) {
                     beaconWorldPos = e.getKey();
                     break;
@@ -180,7 +180,7 @@ public final class VanillaMultiblockDefinition implements IPhantasiaMultiblockDe
             }
         }
         if (showConduit && conduitWorldPos == null) {
-            for (java.util.Map.Entry<BlockPos, PhantasiaBlockInfo> e : blockMap.entrySet()) {
+            for (java.util.Map.Entry<BlockPos, SceneBlockInfo> e : blockMap.entrySet()) {
                 if (e.getValue() != null && e.getValue().getBlockState().is(Blocks.CONDUIT)) {
                     conduitWorldPos = e.getKey();
                     break;
@@ -191,7 +191,7 @@ public final class VanillaMultiblockDefinition implements IPhantasiaMultiblockDe
     }
 
     @Override
-    public void setMachineWorking(PhantasiaTrackedDummyWorld level, boolean working) {
+    public void setMachineWorking(SceneTrackedDummyWorld level, boolean working) {
         isWorking = working;
         applyBeamState(level);
         applyConduitState(level);
@@ -218,7 +218,7 @@ public final class VanillaMultiblockDefinition implements IPhantasiaMultiblockDe
     }
 
     @Override
-    public void onSceneTick(PhantasiaTrackedDummyWorld level,
+    public void onSceneTick(SceneTrackedDummyWorld level,
                             Map<BlockPos, BlockPos> localToWorld, int sceneTick) {
         if (showBeam) applyBeamState(level);
         if (showConduit) applyConduitState(level);
@@ -230,7 +230,7 @@ public final class VanillaMultiblockDefinition implements IPhantasiaMultiblockDe
         }
     }
 
-    private void applyBeamState(PhantasiaTrackedDummyWorld level) {
+    private void applyBeamState(SceneTrackedDummyWorld level) {
         if (!showBeam) return;
         if (beaconWorldPos == null) {
             net.phoenixvine.phantasia.Phantasia.LOGGER
@@ -257,7 +257,7 @@ public final class VanillaMultiblockDefinition implements IPhantasiaMultiblockDe
                 sections.size());
     }
 
-    private void applyConduitState(PhantasiaTrackedDummyWorld level) {
+    private void applyConduitState(SceneTrackedDummyWorld level) {
         if (!showConduit) return;
         if (conduitWorldPos == null) {
             net.phoenixvine.phantasia.Phantasia.LOGGER

@@ -1,7 +1,7 @@
 package net.phoenixvine.phantasia.client.screens;
 
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaScenePattern;
 import net.phoenixvine.phantasia.common.data.scene.PhantasiaSceneData;
 import net.phoenixvine.phantasia.common.multiblock.PhantasiaMultiblockRegistry;
@@ -12,11 +12,11 @@ public final class PhantasiaSceneActiveState {
 
     private PhantasiaSceneActiveState() {}
 
-    public static void apply(PhantasiaTrackedDummyWorld level,
+    public static void apply(SceneTrackedDummyWorld level,
                              PhantasiaScenePattern pattern,
                              @Nullable PhantasiaSceneData.StepData step,
                              boolean globalWorking,
-                             @Nullable PhantasiaWorldRenderer renderer) {
+                             @Nullable SceneWorldRenderer renderer) {
         if (level == null || pattern == null) return;
 
         for (PhantasiaScenePattern.PlacementEntry pe : pattern.placements) {

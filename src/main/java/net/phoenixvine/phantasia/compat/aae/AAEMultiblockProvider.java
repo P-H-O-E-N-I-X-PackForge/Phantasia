@@ -7,7 +7,7 @@ import net.neoforged.fml.ModList;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockProvider;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -51,12 +51,12 @@ public class AAEMultiblockProvider implements IPhantasiaMultiblockProvider {
     }
 
     @Override
-    public Optional<PhantasiaBlockInfo> resolveBlock(String id) {
+    public Optional<SceneBlockInfo> resolveBlock(String id) {
         ResourceLocation rl = id.contains(":") ? ResourceLocation.parse(id) :
                 ResourceLocation.fromNamespaceAndPath("advanced_ae", id);
         net.minecraft.world.level.block.Block b = BuiltInRegistries.BLOCK.get(rl);
         if (b == null || b == net.minecraft.world.level.block.Blocks.AIR) return Optional.empty();
-        return Optional.of(PhantasiaBlockInfo.fromBlockState(b.defaultBlockState()));
+        return Optional.of(SceneBlockInfo.fromBlockState(b.defaultBlockState()));
     }
 
     @Override
@@ -86,18 +86,18 @@ public class AAEMultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AAESceneDefinition makeQuantumSupercomputer() {
         AAESceneShape shape = new AAESceneShape(() -> {
-            PhantasiaBlockInfo core = aae("quantum_core");
-            PhantasiaBlockInfo unit = aae("quantum_unit");
-            PhantasiaBlockInfo struc = aae("quantum_structure");
-            PhantasiaBlockInfo accel = aae("quantum_accelerator");
-            PhantasiaBlockInfo mt = aae("quantum_multi_threader");
-            PhantasiaBlockInfo s256 = aae("quantum_storage_256");
-            PhantasiaBlockInfo s128 = aae("quantum_storage_128");
-            PhantasiaBlockInfo de = aae("data_entangler");
+            SceneBlockInfo core = aae("quantum_core");
+            SceneBlockInfo unit = aae("quantum_unit");
+            SceneBlockInfo struc = aae("quantum_structure");
+            SceneBlockInfo accel = aae("quantum_accelerator");
+            SceneBlockInfo mt = aae("quantum_multi_threader");
+            SceneBlockInfo s256 = aae("quantum_storage_256");
+            SceneBlockInfo s128 = aae("quantum_storage_128");
+            SceneBlockInfo de = aae("data_entangler");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][3][3];
-            for (PhantasiaBlockInfo[][] sl : g)
-                for (PhantasiaBlockInfo[] row : sl)
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][3][3];
+            for (SceneBlockInfo[][] sl : g)
+                for (SceneBlockInfo[] row : sl)
                     Arrays.fill(row, struc);
 
             g[1][1][1] = core;
@@ -144,12 +144,12 @@ public class AAEMultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AAESceneDefinition makeAdvancedPatternProvider() {
         AAESceneShape shape = new AAESceneShape(() -> {
-            PhantasiaBlockInfo app = aae("adv_pattern_provider");
-            PhantasiaBlockInfo ma = ae2("molecular_assembler");
+            SceneBlockInfo app = aae("adv_pattern_provider");
+            SceneBlockInfo ma = ae2("molecular_assembler");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[3][1][3];
-            for (PhantasiaBlockInfo[][] sl : g)
-                Arrays.fill(sl[0], PhantasiaBlockInfo.EMPTY);
+            SceneBlockInfo[][][] g = new SceneBlockInfo[3][1][3];
+            for (SceneBlockInfo[][] sl : g)
+                Arrays.fill(sl[0], SceneBlockInfo.EMPTY);
 
             g[1][0][1] = app;
             g[0][0][1] = ma;
@@ -185,10 +185,10 @@ public class AAEMultiblockProvider implements IPhantasiaMultiblockProvider {
 
     private static AAESceneDefinition makeReactionChamber() {
         AAESceneShape shape = new AAESceneShape(() -> {
-            PhantasiaBlockInfo rc = aae("reaction_chamber");
-            PhantasiaBlockInfo ctrl = ae2("controller");
+            SceneBlockInfo rc = aae("reaction_chamber");
+            SceneBlockInfo ctrl = ae2("controller");
 
-            PhantasiaBlockInfo[][][] g = new PhantasiaBlockInfo[2][1][1];
+            SceneBlockInfo[][][] g = new SceneBlockInfo[2][1][1];
             g[0][0][0] = ctrl;
             g[1][0][0] = rc;
             return g;

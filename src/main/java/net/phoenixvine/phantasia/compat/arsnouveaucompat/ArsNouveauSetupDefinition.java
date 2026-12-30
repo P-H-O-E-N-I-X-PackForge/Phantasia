@@ -7,13 +7,13 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
 import net.phoenixvine.phantasia.common.multisetup.IPhantasiaMultiSetup;
 import net.phoenixvine.phantasia.common.multisetup.IPhantasiaSetupRecipe;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import com.hollingsworth.arsnouveau.common.block.tile.EnchantingApparatusTile;
 import com.hollingsworth.arsnouveau.common.block.tile.ImbuementTile;
@@ -75,8 +75,8 @@ public class ArsNouveauSetupDefinition implements IPhantasiaMultiblockDefinition
     }
 
     @Override
-    public void onShapeLoaded(PhantasiaTrackedDummyWorld level, BlockPos origin,
-                              Map<BlockPos, PhantasiaBlockInfo> blockMap,
+    public void onShapeLoaded(SceneTrackedDummyWorld level, BlockPos origin,
+                              Map<BlockPos, SceneBlockInfo> blockMap,
                               Map<BlockPos, BlockPos> localToWorld,
                               @Nullable net.phoenixvine.phantasia.common.data.script.PhantasiaScriptData script) {
         List<IPhantasiaSetupRecipe> recipes = setup.getRecipes();
@@ -134,7 +134,7 @@ public class ArsNouveauSetupDefinition implements IPhantasiaMultiblockDefinition
     }
 
     @Override
-    public void onSceneTick(PhantasiaTrackedDummyWorld level,
+    public void onSceneTick(SceneTrackedDummyWorld level,
                             Map<BlockPos, BlockPos> localToWorld,
                             int sceneTick) {
         int phase = sceneTick % SOURCE_CYCLE_TICKS;
@@ -165,7 +165,7 @@ public class ArsNouveauSetupDefinition implements IPhantasiaMultiblockDefinition
     }
 
     @Override
-    public boolean shouldHoldStep(PhantasiaTrackedDummyWorld level,
+    public boolean shouldHoldStep(SceneTrackedDummyWorld level,
                                   Map<BlockPos, BlockPos> localToWorld,
                                   String holdId,
                                   int sceneTick) {
@@ -183,7 +183,7 @@ public class ArsNouveauSetupDefinition implements IPhantasiaMultiblockDefinition
         return !done;
     }
 
-    private static void setJarSource(SourceJarTile jar, PhantasiaTrackedDummyWorld level, int amount) {
+    private static void setJarSource(SourceJarTile jar, SceneTrackedDummyWorld level, int amount) {
         if (jar.getLevel() == null) jar.setLevel(level);
         jar.setSource(amount);
         jar.setChanged();

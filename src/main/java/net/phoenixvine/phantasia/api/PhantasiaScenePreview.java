@@ -8,15 +8,15 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.CameraView;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 import net.phoenixvine.phantasia.common.data.scene.PhantasiaSceneData;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
 import net.phoenixvine.phantasia.common.multiblock.PhantasiaMultiblockRegistry;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import java.util.HashMap;
 import java.util.HashSet;
@@ -30,11 +30,11 @@ import static net.phoenixvine.phantasia.utils.PhantasiaThemeUtils.*;
 public final class PhantasiaScenePreview {
 
     private final PhantasiaSceneData scene;
-    private final PhantasiaTrackedDummyWorld world;
-    private PhantasiaWorldRenderer renderer;
+    private final SceneTrackedDummyWorld world;
+    private SceneWorldRenderer renderer;
     private boolean closed = false;
 
-    private final PhantasiaCamera camera;
+    private final SceneCamera camera;
     private float autoSpinDegreesPerSecond = 20f;
     private float spinAccum = 0f;
 
@@ -43,8 +43,8 @@ public final class PhantasiaScenePreview {
 
     PhantasiaScenePreview(PhantasiaSceneData scene) {
         this.scene = scene;
-        this.world = new PhantasiaTrackedDummyWorld();
-        this.camera = new PhantasiaCamera(-135f, -25f, 60f, 0f, 5f, 0f);
+        this.world = new SceneTrackedDummyWorld();
+        this.camera = new SceneCamera(-135f, -25f, 60f, 0f, 5f, 0f);
         load();
     }
 
@@ -60,7 +60,7 @@ public final class PhantasiaScenePreview {
         this.autoSpinDegreesPerSecond = degreesPerSecond;
     }
 
-    public PhantasiaCamera getCamera() {
+    public SceneCamera getCamera() {
         return camera;
     }
 
@@ -143,7 +143,7 @@ public final class PhantasiaScenePreview {
             return;
         }
 
-        Map<BlockPos, PhantasiaBlockInfo> blockMap = new HashMap<>();
+        Map<BlockPos, SceneBlockInfo> blockMap = new HashMap<>();
         Set<BlockPos> blockEntityPositions = new HashSet<>();
 
         int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE;
@@ -161,12 +161,12 @@ public final class PhantasiaScenePreview {
             IPhantasiaMultiblockShape shape = shapes.get(0);
 
             BlockPos placementOrigin = new BlockPos(8 + placement.x, 50 + placement.y, 8 + placement.z);
-            PhantasiaBlockInfo[][][] raw = shape.getBlocks();
+            SceneBlockInfo[][][] raw = shape.getBlocks();
 
             for (int lx = 0; lx < raw.length; lx++) {
                 for (int ly = 0; ly < raw[lx].length; ly++) {
                     for (int lz = 0; lz < raw[lx][ly].length; lz++) {
-                        PhantasiaBlockInfo info = raw[lx][ly][lz];
+                        SceneBlockInfo info = raw[lx][ly][lz];
                         if (info == null) continue;
 
                         BlockState state = info.getBlockState();

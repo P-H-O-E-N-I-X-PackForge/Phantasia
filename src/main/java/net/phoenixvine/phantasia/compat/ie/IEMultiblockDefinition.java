@@ -11,10 +11,10 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.neoforged.neoforge.client.model.data.ModelData;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import blusunrize.immersiveengineering.api.IEProperties;
 import blusunrize.immersiveengineering.api.multiblocks.MultiblockHandler;
@@ -158,8 +158,8 @@ public class IEMultiblockDefinition implements IPhantasiaMultiblockDefinition {
     }
 
     @Override
-    public void onShapeLoaded(PhantasiaTrackedDummyWorld level, BlockPos origin,
-                              Map<BlockPos, PhantasiaBlockInfo> blockMap,
+    public void onShapeLoaded(SceneTrackedDummyWorld level, BlockPos origin,
+                              Map<BlockPos, SceneBlockInfo> blockMap,
                               Map<BlockPos, BlockPos> localToWorld) {
         if (!(multiblock instanceof TemplateMultiblock tmb)) return;
         try {
@@ -177,9 +177,9 @@ public class IEMultiblockDefinition implements IPhantasiaMultiblockDefinition {
     }
 
     @Override
-    public void applyWorkingState(PhantasiaTrackedDummyWorld level,
+    public void applyWorkingState(SceneTrackedDummyWorld level,
                                   Set<BlockPos> positions,
-                                  Map<BlockPos, PhantasiaBlockInfo> blockMap,
+                                  Map<BlockPos, SceneBlockInfo> blockMap,
                                   boolean working) {
         if (!(multiblock instanceof IETemplateMultiblock ietmb)) return;
 

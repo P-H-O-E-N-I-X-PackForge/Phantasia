@@ -17,11 +17,11 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
 import net.phoenixvine.phantasia.client.PhantasiaText;
-import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.client.camera.LerpType;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.CameraView;
+import net.phoenixvine.wiki.client.scene.camera.LerpType;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 import net.phoenixvine.phantasia.client.screens.*;
 import net.phoenixvine.phantasia.client.screens.subscreen.PhantasiaTextInputScreen;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaLoadedPattern;
@@ -111,8 +111,8 @@ public class PhantasiaScriptEditorScreen extends PhantasiaScreen implements Phan
     public boolean dirty = false;
     private int selectedStep = 0;
 
-    PhantasiaWorldRenderer renderer;
-    PhantasiaTrackedDummyWorld editorLevel;
+    SceneWorldRenderer renderer;
+    SceneTrackedDummyWorld editorLevel;
     PhantasiaLoadedPattern pattern;
 
     private Map<BlockPos, String> blockIdentifierCache = new HashMap<>();
@@ -125,7 +125,7 @@ public class PhantasiaScriptEditorScreen extends PhantasiaScreen implements Phan
 
     private boolean partsBoxWasFocused = false;
 
-    PhantasiaCamera camera;
+    SceneCamera camera;
 
     private static final int SELECT_PANEL_W = 220;
     private static final int SELECT_ROW_H = 20;
@@ -289,7 +289,7 @@ public class PhantasiaScriptEditorScreen extends PhantasiaScreen implements Phan
             yaw = data.getSteps().get(0).camera.yaw;
             pitch = data.getSteps().get(0).camera.pitch;
         }
-        camera = new PhantasiaCamera(yaw, pitch, dist, tgtX, midY, tgtZ);
+        camera = new SceneCamera(yaw, pitch, dist, tgtX, midY, tgtZ);
         camera.setFloorY(pattern.origin.getY() + 0.5f);
     }
 
@@ -599,17 +599,17 @@ public class PhantasiaScriptEditorScreen extends PhantasiaScreen implements Phan
     }
 
     @Override
-    public PhantasiaWorldRenderer getRenderer() {
+    public SceneWorldRenderer getRenderer() {
         return renderer;
     }
 
     @Override
-    public PhantasiaCamera getParentCamera() {
+    public SceneCamera getParentCamera() {
         return camera;
     }
 
     @Override
-    public PhantasiaTrackedDummyWorld getEditorLevel() {
+    public SceneTrackedDummyWorld getEditorLevel() {
         return SHARED_LEVEL;
     }
 
@@ -977,7 +977,7 @@ public class PhantasiaScriptEditorScreen extends PhantasiaScreen implements Phan
         Vector3f fwd = new Vector3f(lookat).sub(eye).normalize();
         Vector3f rgt = new Vector3f(fwd).cross(new Vector3f(0, 1, 0)).normalize();
         Vector3f upv = new Vector3f(rgt).cross(fwd).normalize();
-        float fov = this.height / (2f * (float) Math.tan(Math.toRadians(PhantasiaCamera.FOV)));
+        float fov = this.height / (2f * (float) Math.tan(Math.toRadians(SceneCamera.FOV)));
 
         for (int i = 0; i < mistakes.size(); i++) {
             PhantasiaScriptData.MistakeData m = mistakes.get(i);
@@ -1149,7 +1149,7 @@ public class PhantasiaScriptEditorScreen extends PhantasiaScreen implements Phan
         Vector3f fwd = new Vector3f(lookat).sub(eye).normalize();
         Vector3f rgt = new Vector3f(fwd).cross(new Vector3f(0, 1, 0)).normalize();
         Vector3f upv = new Vector3f(rgt).cross(fwd).normalize();
-        float fov = this.height / (2f * (float) Math.tan(Math.toRadians(PhantasiaCamera.FOV)));
+        float fov = this.height / (2f * (float) Math.tan(Math.toRadians(SceneCamera.FOV)));
 
         java.util.List<PhantasiaScriptData.WorldItemEntry> entries = step().worldItems;
         int sceneBottom = this.height - BOTTOM_H;

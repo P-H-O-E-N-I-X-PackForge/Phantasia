@@ -1,8 +1,8 @@
 package net.phoenixvine.phantasia.common.multiblock;
 
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 public interface IPhantasiaMultiblockShape {
 
-    PhantasiaBlockInfo[][][] getBlocks();
+    SceneBlockInfo[][][] getBlocks();
 }

@@ -6,7 +6,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.phoenixvine.phantasia.common.multisetup.IPhantasiaMultiSetup;
 import net.phoenixvine.phantasia.common.multisetup.IPhantasiaSetupRecipe;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import com.hollingsworth.arsnouveau.common.crafting.recipes.EnchantingApparatusRecipe;
 import com.hollingsworth.arsnouveau.common.crafting.recipes.ImbuementRecipe;
@@ -27,7 +27,7 @@ public class ArsNouveauMultiSetup implements IPhantasiaMultiSetup {
     private final String displayName;
 
     private ItemStack cachedIcon = null;
-    private PhantasiaBlockInfo[][][] cachedLayout = null;
+    private SceneBlockInfo[][][] cachedLayout = null;
 
     private List<IPhantasiaSetupRecipe> cachedRecipes = null;
 
@@ -61,7 +61,7 @@ public class ArsNouveauMultiSetup implements IPhantasiaMultiSetup {
     }
 
     @Override
-    public PhantasiaBlockInfo[][][] getBaseLayout() {
+    public SceneBlockInfo[][][] getBaseLayout() {
         if (cachedLayout == null) {
             cachedLayout = switch (type) {
                 case ENCHANTING_APPARATUS -> ArsNouveauLayoutBuilder.enchantingApparatusBase(8);

@@ -8,17 +8,17 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.phoenixvine.phantasia.client.camera.CameraView;
-import net.phoenixvine.phantasia.client.camera.PhantasiaCamera;
-import net.phoenixvine.phantasia.client.render.PhantasiaTrackedDummyWorld;
-import net.phoenixvine.phantasia.client.render.PhantasiaWorldRenderer;
+import net.phoenixvine.wiki.client.scene.camera.CameraView;
+import net.phoenixvine.wiki.client.scene.camera.SceneCamera;
+import net.phoenixvine.wiki.client.scene.SceneTrackedDummyWorld;
+import net.phoenixvine.wiki.client.scene.SceneWorldRenderer;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaLoadedPattern;
 import net.phoenixvine.phantasia.common.data.pattern.PhantasiaPatternLoader;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScript;
 import net.phoenixvine.phantasia.common.data.script.PhantasiaScripts;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockDefinition;
 import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
-import net.phoenixvine.phantasia.utils.PhantasiaBlockInfo;
+import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import lombok.Getter;
@@ -37,14 +37,14 @@ public final class PhantasiaMachinePreview {
     @Getter
     private final IPhantasiaMultiblockDefinition definition;
 
-    private final PhantasiaTrackedDummyWorld world;
-    private PhantasiaWorldRenderer renderer;
+    private final SceneTrackedDummyWorld world;
+    private SceneWorldRenderer renderer;
     private PhantasiaLoadedPattern pattern;
     private PhantasiaPatternLoader loader;
     private boolean closed = false;
 
     @Getter
-    private final PhantasiaCamera camera;
+    private final SceneCamera camera;
 
     private float autoSpinDegreesPerSecond = 20f;
     private float spinAccum = 0f;
@@ -56,8 +56,8 @@ public final class PhantasiaMachinePreview {
 
     PhantasiaMachinePreview(IPhantasiaMultiblockDefinition definition) {
         this.definition = definition;
-        this.world = new PhantasiaTrackedDummyWorld();
-        this.camera = new PhantasiaCamera(-135f, -25f, 40f, 0f, 5f, 0f);
+        this.world = new SceneTrackedDummyWorld();
+        this.camera = new SceneCamera(-135f, -25f, 40f, 0f, 5f, 0f);
         startLoad();
     }
 
@@ -182,7 +182,7 @@ public final class PhantasiaMachinePreview {
         IPhantasiaMultiblockShape shape = shapes.get(0);
 
         int blockCount = countBlocks(shape.getBlocks());
-        if (blockCount <= PhantasiaWorldRenderer.STREAMING_THRESHOLD) {
+        if (blockCount <= SceneWorldRenderer.STREAMING_THRESHOLD) {
             try {
                 PhantasiaLoadedPattern pat = loadPatternSync(shape, script);
                 onPatternLoaded(pat);
@@ -201,11 +201,11 @@ public final class PhantasiaMachinePreview {
         });
     }
 
-    private static int countBlocks(PhantasiaBlockInfo[][][] raw) {
+    private static int countBlocks(SceneBlockInfo[][][] raw) {
         int n = 0;
-        for (PhantasiaBlockInfo[][] layer : raw)
-            for (PhantasiaBlockInfo[] row : layer)
-                for (PhantasiaBlockInfo b : row) {
+        for (SceneBlockInfo[][] layer : raw)
+            for (SceneBlockInfo[] row : layer)
+                for (SceneBlockInfo b : row) {
                     if (b == null) continue;
                     BlockState s = b.getBlockState();
                     if (s == null || s.isAir() ||
@@ -218,15 +218,15 @@ public final class PhantasiaMachinePreview {
 
     private PhantasiaLoadedPattern loadPatternSync(IPhantasiaMultiblockShape shape, PhantasiaScript script) {
         BlockPos renderOrigin = new BlockPos(8, 50, 8);
-        PhantasiaBlockInfo[][][] raw = shape.getBlocks();
+        SceneBlockInfo[][][] raw = shape.getBlocks();
 
-        Map<BlockPos, PhantasiaBlockInfo> blockMap = new HashMap<>();
+        Map<BlockPos, SceneBlockInfo> blockMap = new HashMap<>();
         Map<BlockPos, BlockPos> localToWorld = new HashMap<>();
         Set<BlockPos> baseplatePos = new HashSet<>();
         Set<BlockPos> bePos = new HashSet<>();
 
         var baseplateState = net.phoenixvine.phantasia.utils.PhantasiaBaseplateConfig.currentBaseplateBlockState();
-        PhantasiaBlockInfo floor = baseplateState != null ? PhantasiaBlockInfo.fromBlockState(baseplateState) : null;
+        SceneBlockInfo floor = baseplateState != null ? SceneBlockInfo.fromBlockState(baseplateState) : null;
         int sxLen = raw.length;
         int szLen = sxLen > 0 && raw[0].length > 0 ? raw[0][0].length : 0;
         int padX = Math.max(2, sxLen / 2 + 1);
@@ -246,7 +246,7 @@ public final class PhantasiaMachinePreview {
         for (int x = 0; x < raw.length; x++) {
             for (int y = 0; y < raw[x].length; y++) {
                 for (int z = 0; z < raw[x][y].length; z++) {
-                    PhantasiaBlockInfo info = raw[x][y][z];
+                    SceneBlockInfo info = raw[x][y][z];
                     if (info == null) continue;
 
                     BlockState state = info.getBlockState();
@@ -287,7 +287,7 @@ public final class PhantasiaMachinePreview {
         PhantasiaLoadedPattern result = new PhantasiaLoadedPattern(blockMap, localToWorld, baseplatePos, null, bePos,
                 renderOrigin, minY, maxY, script);
 
-        Map<BlockPos, PhantasiaBlockInfo> blockMapSnapshot = Map.copyOf(blockMap);
+        Map<BlockPos, SceneBlockInfo> blockMapSnapshot = Map.copyOf(blockMap);
         Map<BlockPos, BlockPos> localToWorldSnapshot = Map.copyOf(localToWorld);
         RenderSystem.recordRenderCall(
                 () -> definition.onShapeLoaded(world, renderOrigin, blockMapSnapshot, localToWorldSnapshot));
@@ -300,7 +300,7 @@ public final class PhantasiaMachinePreview {
 
         for (var entry : pat.blockMap.entrySet()) {
             BlockPos wp = entry.getKey();
-            PhantasiaBlockInfo info = entry.getValue();
+            SceneBlockInfo info = entry.getValue();
             if (info == null) continue;
             var state = info.getBlockState();
             if (state != null && !state.isAir()) {
