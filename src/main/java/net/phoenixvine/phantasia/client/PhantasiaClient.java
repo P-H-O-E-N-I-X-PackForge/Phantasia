@@ -110,6 +110,7 @@ public class PhantasiaClient {
             PhantasiaGuideLoader.load();
 
             PhoenixTheme.loadThemes();
+            PhantasiaWikiModels.register();
 
             PhoenixTheme.registerMod("net.phoenixvine.phantasia", Phantasia.MOD_ID);
 

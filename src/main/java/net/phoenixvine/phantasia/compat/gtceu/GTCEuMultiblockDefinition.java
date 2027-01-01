@@ -1,20 +1,18 @@
 package net.phoenixvine.phantasia.compat.gtceu;
 
+import com.gregtechceu.gtceu.api.multiblock.pattern.StructurePattern;
+import com.gregtechceu.gtceu.api.multiblock.util.PatternOrientation;
+import com.gregtechceu.gtceu.api.multiblock.util.StructureHelper;
+import com.gregtechceu.gtceu.common.mui.multipreview.MultiblockSchemaInfo;
 import com.gregtechceu.gtceu.api.block.ActiveBlock;
-import com.gregtechceu.gtceu.api.data.RotationState;
 import com.gregtechceu.gtceu.api.machine.MultiblockMachineDefinition;
 import com.gregtechceu.gtceu.api.machine.WorkableTieredMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.MultiblockControllerMachine;
 import com.gregtechceu.gtceu.api.machine.multiblock.WorkableMultiblockMachine;
 import com.gregtechceu.gtceu.api.machine.trait.recipe.RecipeLogic;
-import com.gregtechceu.gtceu.api.multiblock.pattern.BlockPattern;
-import com.gregtechceu.gtceu.api.multiblock.pattern.ExpandablePattern;
-import com.gregtechceu.gtceu.api.multiblock.pattern.IBlockPattern;
-import com.gregtechceu.gtceu.api.multiblock.util.AbstractStructureHelper;
 import com.gregtechceu.gtceu.api.multiblock.util.BlockInfo;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
@@ -28,10 +26,6 @@ import net.phoenixvine.phantasia.common.multiblock.IPhantasiaMultiblockShape;
 import net.phoenixvine.wiki.scene.SceneBlockInfo;
 
 import com.mojang.blaze3d.systems.RenderSystem;
-import it.unimi.dsi.fastutil.ints.Int2IntArrayMap;
-import it.unimi.dsi.fastutil.ints.Int2IntMap;
-import it.unimi.dsi.fastutil.ints.IntArrayList;
-import it.unimi.dsi.fastutil.ints.IntList;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -203,9 +197,15 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
                 if (entry.getValue() instanceof WorkableMultiblockMachine wm) {
                     logic = wm.getRecipeLogic();
                 } else if (entry.getValue() instanceof WorkableTieredMachine wt) {
-                    logic = wt.getRecipeLogic();
+                    logic = wt.getRecipeLogic(); }
+                if (entry.getValue() instanceof com.gregtechceu.gtceu.api.machine.MetaMachine machine) {
+                    var property = com.gregtechceu.gtceu.api.machine.property.GTMachineModelProperties.RECIPE_LOGIC_STATUS;
+                    var render = machine.getRenderState();
+                    if (render.hasProperty(property)) {
+                        machine.setRenderState(render.setValue(property,
+                                working ? RecipeLogic.Status.WORKING : RecipeLogic.Status.IDLE));
+                    }
                 }
-                if (logic != null) logic.setStatus(working ? RecipeLogic.Status.WORKING : RecipeLogic.Status.IDLE);
             }
         } catch (Throwable ignored) {}
 
@@ -281,8 +281,7 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
 
             List<List<BlockInfo>> candidates;
             try {
-                var predicate = preview.helper().getPredicateFromPos(preview.pattern(), at, preview.front(),
-                        preview.up(), false);
+                var predicate = preview.helper().getPredicateFromPos(preview.pattern(), at, preview.orientation());
                 if (predicate == null) continue;
                 candidates = predicate.getCandidates();
             } catch (Exception e) {
@@ -415,7 +414,7 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
     }
 
     private record Preview(SceneBlockInfo[][][] blocks, Map<BlockPos, BlockInfo> raw, BlockPos min,
-                           AbstractStructureHelper helper, IBlockPattern pattern, Direction front, Direction up,
+                           StructureHelper helper, StructurePattern pattern, PatternOrientation orientation,
                            Map<String, Set<BlockPos>> substructures) {}
 
     public static SceneBlockInfo[][][] previewBlocks(MultiblockMachineDefinition definition) {
@@ -424,47 +423,25 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
     }
 
     private static Preview buildPreview(MultiblockMachineDefinition definition) {
-        Map<String, Supplier<IBlockPattern>> patterns = definition.getStructurePatterns();
-        if (patterns.isEmpty()) {
-            LOGGER.warn("[Phantasia] {} has no structure patterns: nothing to preview", definition.getId());
-            return null;
-        }
+        Map<String, Supplier<StructurePattern>> patterns = definition.getStructurePatterns();
+        PatternOrientation orientation = PatternOrientation.of(definition, false);
+        String primaryName = patterns.containsKey("default") ? "default" : patterns.keySet().iterator().next();
 
-        RotationState rotation = definition.getRotationState();
-        Direction front = rotation.defaultDirection;
-        Direction up = rotation == RotationState.Y_AXIS ? Direction.NORTH : Direction.UP;
-        if (front.getAxis().isVertical() && up.getAxis().isVertical()) up = Direction.NORTH;
-
-        Supplier<IBlockPattern> primarySupplier = patterns.getOrDefault("default",
-                patterns.values().iterator().next());
-        IBlockPattern primaryPattern = primarySupplier.get();
-        if (primaryPattern == null) {
-            LOGGER.warn("[Phantasia] {}: the primary pattern supplier returned null", definition.getId());
-            return null;
-        }
-
-        AbstractStructureHelper primaryHelper = makeHelper(primaryPattern);
-        if (primaryHelper == null) {
-            LOGGER.warn("[Phantasia] {}: pattern type {} is not supported by the preview", definition.getId(),
-                    primaryPattern.getClass().getName());
-            return null;
-        }
-
+        StructureHelper primaryHelper = null;
+        StructurePattern primaryPattern = null;
         Map<BlockPos, BlockInfo> allBlocks = new HashMap<>();
         Map<String, Set<BlockPos>> placedBy = new LinkedHashMap<>();
-        for (Map.Entry<String, Supplier<IBlockPattern>> named : patterns.entrySet()) {
-            IBlockPattern pat = named.getValue().get();
-            if (pat == null) continue;
-            AbstractStructureHelper h = makeHelper(pat);
-            if (h == null) continue;
+        for (Map.Entry<String, Supplier<StructurePattern>> named : patterns.entrySet()) {
+            StructurePattern pattern = named.getValue().get();
+            if (pattern == null) continue;
+            MultiblockSchemaInfo schema = new MultiblockSchemaInfo(definition);
+            StructureHelper helper = pattern.createStructureHelperFromSchemaInfo(schema);
             Map<BlockPos, BlockInfo> own = new HashMap<>();
-            h.populate(new com.gregtechceu.gtceu.api.mui.MultiblockSchemaInfo(definition), own, pat,
-                    new it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap<>(), front, up, false);
-            try {
-                enforceLimits(h, pat, own, front, up);
-            } catch (Exception e) {
-                LOGGER.warn("[Phantasia] {}: could not enforce the hatch limits of the preview: {}",
-                        definition.getId(), e.toString());
+            // GTM applies the hatch count limits while it places blocks
+            helper.populate(schema, own, pattern, null, orientation);
+            if (named.getKey().equals(primaryName)) {
+                primaryHelper = helper;
+                primaryPattern = pattern;
             }
             Set<BlockPos> ownPositions = new java.util.HashSet<>();
             for (var e : own.entrySet())
@@ -472,11 +449,11 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
             placedBy.put(named.getKey(), ownPositions);
             allBlocks.putAll(own);
             if (own.isEmpty()) {
-                LOGGER.warn("[Phantasia] {}: a {} pattern placed no blocks (front {}, up {})", definition.getId(),
-                        pat.getClass().getSimpleName(), front, up);
+                LOGGER.warn("[Phantasia] {}: a {} pattern placed no blocks ({})", definition.getId(),
+                        pattern.getClass().getSimpleName(), orientation);
             }
         }
-        if (allBlocks.isEmpty()) {
+        if (allBlocks.isEmpty() || primaryHelper == null) {
             LOGGER.warn("[Phantasia] {}: no pattern placed any block, the preview is empty", definition.getId());
             return null;
         }
@@ -508,74 +485,6 @@ public class GTCEuMultiblockDefinition implements IPhantasiaMultiblockDefinition
             for (BlockPos p : e.getValue()) local.add(p.subtract(min));
             localBySub.put(e.getKey(), local);
         }
-        return new Preview(out, allBlocks, min, primaryHelper, primaryPattern, front, up, localBySub);
-    }
-
-    private static void enforceLimits(AbstractStructureHelper helper, IBlockPattern pattern,
-                                      Map<BlockPos, BlockInfo> blocks, Direction front, Direction up) {
-        Map<Object, Integer> counts = new java.util.IdentityHashMap<>();
-        List<BlockPos> order = new ArrayList<>(blocks.keySet());
-        order.sort(java.util.Comparator.<BlockPos>comparingInt(q -> q.getX()).thenComparingInt(q -> q.getY())
-                .thenComparingInt(q -> q.getZ()));
-        for (BlockPos at : order) {
-            BlockInfo placed = blocks.get(at);
-            if (placed == null || placed.isAir()) continue;
-            var predicate = helper.getPredicateFromPos(pattern, at, front, up, false);
-            if (predicate == null) continue;
-            List<com.gregtechceu.gtceu.api.multiblock.predicates.BasePredicate> flat = new ArrayList<>();
-            collect(predicate, flat);
-
-            com.gregtechceu.gtceu.api.multiblock.predicates.BasePredicate owner = null;
-            for (var base : flat) {
-                if (base.getCandidates().stream().anyMatch(ci -> ci != null && ci.getBlockState() != null &&
-                        ci.getBlockState().getBlock() == placed.getBlockState().getBlock())) {
-                    owner = base;
-                    break;
-                }
-            }
-            if (placed.getBlockState().getBlock() instanceof com.gregtechceu.gtceu.api.block.MetaMachineBlock) {
-                StringBuilder dbg = new StringBuilder();
-                for (var base : flat) {
-                    dbg.append(base.getClass().getSimpleName()).append("(max ").append(base.getMaxCount())
-                            .append(", min ").append(base.getMinCount()).append(", cands ")
-                            .append(base.getCandidates().size()).append(base == owner ? ", OWNER" : "").append(") ");
-                }
-                LOGGER.info("[Phantasia] limits at {} holding {}: {}", at,
-                        net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(placed.getBlockState().getBlock()),
-                        dbg);
-            }
-            if (owner == null || owner.getMaxCount() < 0) continue;
-            int n = counts.merge(owner, 1, Integer::sum);
-            if (n <= owner.getMaxCount()) continue;
-
-            for (var base : flat) {
-                if (base == owner || base.getMaxCount() >= 0) continue;
-                var first = base.getFirstCandidate();
-                if (first.isPresent() && !first.get().isAir()) {
-                    blocks.put(at, first.get());
-                    break;
-                }
-            }
-        }
-    }
-
-    private static void collect(com.gregtechceu.gtceu.api.multiblock.MultiPredicate predicate,
-                                List<com.gregtechceu.gtceu.api.multiblock.predicates.BasePredicate> out) {
-        out.addAll(predicate.predicates());
-        for (var child : predicate.children()) collect(child, out);
-    }
-
-    private static AbstractStructureHelper makeHelper(IBlockPattern pattern) {
-        if (pattern instanceof BlockPattern blockPattern) {
-            Int2IntMap repeats = new Int2IntArrayMap();
-            var slices = blockPattern.getSlices();
-            for (int i = 0; i < slices.length; i++) repeats.put(i, slices[i].getMinRepeats());
-            return AbstractStructureHelper.blockPattern(repeats);
-        } else if (pattern instanceof ExpandablePattern expandable) {
-            IntList dims = new IntArrayList();
-            expandable.getBoundsConstraints().apply().stream().mapToInt(c -> c.leftInt()).forEach(dims::add);
-            return AbstractStructureHelper.expandable(dims);
-        }
-        return null;
+        return new Preview(out, allBlocks, min, primaryHelper, primaryPattern, orientation, localBySub);
     }
 }
